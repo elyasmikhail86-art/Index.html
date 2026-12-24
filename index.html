@@ -138,4 +138,60 @@ bl.push({x:pl.x,y:pl.y,vx:Math.cos(ta)*12,vy:Math.sin(ta)*12,d:st.cp.d});
 }
 function doInteract(){
 if(!nh)return;
-if(nh.l){nh.l=0;nh.o=1;}else nh.o=!nh.o;
+if(nh.l){nh.l=0;nh.o=1;}else nh.o=!nh.o;if(nh.o&&!nh.t){nh.t=1;if(nh.loot.includes("Wang"))st.cash+=2500;else{let f=P.find(x=>x.n===nh.loot);if(f&&!st.op.includes(f.n)){st.op.push(f.n);st.cp=f;}}upd();}
+}
+function upd(){
+document.getElementById("hp").textContent=Math.ceil(st.hp);
+document.getElementById("cash").textContent=st.cash;
+document.getElementById("scash").textContent=st.cash;
+document.getElementById("wpn").textContent=st.cp.n.split(" ")[0];
+}upd();
+
+function loop(){
+let sp=st.inC&&st.ac?st.ac.s:(pl.run?pl.s*1.65:pl.s);
+if(jx||jy){let l=Math.hypot(jx,jy);pl.x+=jx/l*sp;pl.y+=jy/l*sp;pl.a=Math.atan2(jy,jx);}
+pl.x=Math.max(20,Math.min(M-20,pl.x));pl.y=Math.max(20,Math.min(M-20,pl.y));
+if(pl.jz>0||pl.jv>0){pl.jz+=pl.jv;pl.jv-=.45;if(pl.jz<=0){pl.jz=0;pl.jv=0;}}
+
+nh=null;let pe=document.getElementById("prompt");
+hs.forEach(h=>{if(Math.hypot(pl.x-(h.x+h.w/2),pl.y-(h.y+h.h))<75){nh=h;pe.style.display="block";pe.textContent=h.l?"🔑 Buka Kunci & Pintu":(h.o?"🚪 Tutup Pintu":"🚪 Buka Pintu");}});
+if(!nh)pe.style.display="none";
+
+if(st.as&&zm.some(z=>Math.hypot(z.x-pl.x,z.y-pl.y)<350))shoot();
+bl.forEach((b,i)=>{b.x+=b.vx;b.y+=b.vy;if(b.x<0||b.x>M||b.y<0||b.y>M)bl.splice(i,1);});
+zm.forEach((z,zi)=>{
+let a=Math.atan2(pl.y-z.y,pl.x-z.x);z.x+=Math.cos(a)*z.s;z.y+=Math.sin(a)*z.s;
+if(Math.hypot(pl.x-z.x,pl.y-z.y)<25&&pl.jz<10){st.hp=Math.max(0,st.hp-.25);if(st.hp<=0){st.hp=100;pl.x=1100;pl.y=1100;}upd();}
+bl.forEach((b,bi)=>{if(Math.hypot(b.x-z.x,b.y-z.y)<19){z.hp-=b.d;bl.splice(bi,1);if(z.hp<=0){zm.splice(zi,1);st.cash+=150;upd();}}});
+});
+
+ctx.clearRect(0,0,cv.width,cv.height);ctx.save();ctx.translate(-(pl.x-cv.width/2),-(pl.y-cv.height/2));
+ctx.fillStyle="#1e3a29";ctx.fillRect(0,0,M,M);
+ctx.fillStyle="#0284c7";ctx.fillRect(0,600,M,120);
+ctx.fillStyle="#78350f";ctx.fillRect(1040,590,120,140);
+hs.forEach(h=>{
+ctx.fillStyle="#334155";ctx.fillRect(h.x,h.y,h.w,h.h);ctx.strokeStyle="#94a3b8";ctx.lineWidth=4;ctx.strokeRect(h.x,h.y,h.w,h.h);
+ctx.fillStyle=h.l?"#ef4444":(h.o?"#22c55e":"#f59e0b");ctx.fillRect(h.x+h.w/2-20,h.y+h.h-5,40,10);
+if(!h.t){ctx.fillStyle="#facc15";ctx.font="bold 11px sans-serif";ctx.fillText("🎁"+h.loot,h.x+12,h.y+h.h/2);}
+});
+ctx.fillStyle="#fde047";bl.forEach(b=>{ctx.beginPath();ctx.arc(b.x,b.y,4,0,6.28);ctx.fill();});
+zm.forEach(z=>{ctx.fillStyle="#16a34a";ctx.beginPath();ctx.arc(z.x,z.y,14,0,6.28);ctx.fill();ctx.fillStyle="#ef4444";ctx.fillRect(z.x-14,z.y-22,28*(z.hp/z.m),4);});
+if(st.inC&&st.ac){ctx.save();ctx.translate(pl.x,pl.y);ctx.rotate(pl.a);ctx.fillStyle=st.ac.c;ctx.fillRect(-24,-14,48,28);ctx.restore();}
+else{ctx.fillStyle="#38bdf8";ctx.beginPath();ctx.arc(pl.x,pl.y-pl.jz,pl.r,0,6.28);ctx.fill();}
+tr.forEach(t=>{ctx.fillStyle="#14532d";ctx.beginPath();ctx.arc(t.x,t.y,t.r,0,6.28);ctx.fill();});
+ctx.restore();requestAnimationFrame(loop);
+}loop();
+
+function openM(id){document.getElementById(id).style.display="flex";if(id==="shop")renShop("p");}
+function closeM(id){document.getElementById(id).style.display="none";}
+function scCtrl(v){document.querySelector(".acts").style.transform=`scale(${v})`;document.querySelector(".joy").style.transform=`scale(${v})`;}
+function saveG(){localStorage.setItem("tzSave",JSON.stringify(st));alert("Permainan Disimpan!");}
+function renShop(t){
+let sl=document.getElementById("slist");sl.innerHTML="";
+if(t==="p")P.forEach(x=>{let o=st.op.includes(x.n),e=st.cp.n===x.n,d=document.createElement("div");d.className="item";d.innerHTML=`<div><b>${x.n}</b><br><small>DMG:${x.d} | $${x.p}</small></div>`;let b=document.createElement("button");b.className="bbtn";b.textContent=e?"Dipakai":(o?"Guna":"Beli");b.disabled=e||(!o&&st.cash<x.p);b.onclick=()=>{if(!o){st.cash-=x.p;st.op.push(x.n);}st.cp=x;upd();renShop("p");};d.appendChild(b);sl.appendChild(d);});
+else C.forEach(x=>{let o=st.oc.includes(x.n),a=st.inC&&st.ac&&st.ac.n===x.n,d=document.createElement("div");d.className="item";d.innerHTML=`<div><b>${x.n}</b><br><small>Laju:${x.s}x | $${x.p}</small></div>`;let b=document.createElement("button");b.className="bbtn";b.textContent=a?"Turun":(o?"Pandu":"Beli");b.disabled=!o&&st.cash<x.p;b.onclick=()=>{if(!o){st.cash-=x.p;st.oc.push(x.n);}if(a)st.inC=false;else{st.ac=x;st.inC=true;}upd();renShop("c");};d.appendChild(b);sl.appendChild(d);});
+}
+</script>
+</body>
+</html>
+
