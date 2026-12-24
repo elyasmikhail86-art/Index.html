@@ -5,112 +5,104 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <title>THE ZOMBIE — Zombi 5D</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
-  html, body { width: 100%; height: 100%; overflow: hidden; background: #0c1218; font-family: Arial, Helvetica, sans-serif; color: #fff; }
-
-  #loading-screen {
-    position: fixed; inset: 0; z-index: 9999;
-    display: flex; flex-direction: column; justify-content: space-between;
-    background: radial-gradient(circle at 50% 35%, #243444 0%, #111820 68%, #080c10 100%);
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
   }
-  .top-bar { padding: 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-  .pill {
-    background: rgba(12, 18, 24, 0.85); border: 1px solid rgba(255,255,255,0.2);
-    border-radius: 999px; padding: 8px 14px; font-weight: 700; font-size: 13px;
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #101820;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #ffffff;
   }
-  .title-wrap { text-align: center; padding: 12px 16px; margin: auto 0; }
-  .banner-3d {
-    display: inline-block; padding: 16px 28px; border-radius: 18px;
-    background: linear-gradient(180deg, #ff5722 0%, #b71c1c 100%);
-    border: 3px solid #ffe082;
-    box-shadow: 0 8px 0 #5b0909, 0 18px 32px rgba(0,0,0,0.65);
-    transform: rotate(-2deg);
+  #game-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
   }
-  .banner-3d h1 {
-    font-size: clamp(32px, 8vw, 62px); letter-spacing: 3px;
-    text-shadow: 0 4px 0 #420505, 0 0 18px rgba(255,193,7,0.45);
+  #world-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
   }
-  .banner-3d p { font-size: 13px; font-weight: 700; color: #fff3c4; margin-top: 4px; }
-
-  .start-area { margin-top: 24px; }
-  #btn-mulai {
-    appearance: none; -webkit-appearance: none; cursor: pointer;
-    background: linear-gradient(180deg, #38ef7d 0%, #11998e 100%);
-    color: #05201a; border: 3px solid #d4ffe6; border-radius: 14px;
-    padding: 15px 46px; font-size: 22px; font-weight: 900; letter-spacing: 2px;
-    box-shadow: 0 6px 0 #07544c, 0 12px 24px rgba(0,0,0,0.55);
-    touch-action: manipulation; position: relative; z-index: 10000;
-  }
-  #btn-mulai:active { transform: translateY(4px); box-shadow: 0 2px 0 #07544c; }
-
-  #status-note {
-    margin-top: 12px; font-size: 12px; color: #b0bec5; min-height: 18px;
-  }
-
-  .bottom-bar {
-    background: rgba(9, 13, 18, 0.94); border-top: 1px solid rgba(255,255,255,0.14);
-    padding: 14px 18px 18px; text-align: center;
-  }
-  #tip-text { font-size: 14px; color: #eceff1; margin-bottom: 10px; }
-  .bar-track { width: 100%; max-width: 560px; height: 8px; margin: 0 auto; background: rgba(255,255,255,0.14); border-radius: 999px; overflow: hidden; }
-  .bar-fill { width: 100%; height: 100%; background: linear-gradient(90deg, #ff9800, #38ef7d); }
-
-  #game-stage { display: none; width: 100%; height: 100%; position: relative; }
   #hud-top {
-    position: fixed; top: 14px; left: 14px; z-index: 20;
-    background: rgba(11, 16, 22, 0.84); border: 1px solid rgba(255,255,255,0.18);
-    border-radius: 12px; padding: 10px 14px; font-size: 13px; line-height: 1.5;
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 20;
+    background: rgba(10, 15, 22, 0.84);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 13px;
+    line-height: 1.5;
   }
   #radar {
-    position: fixed; top: 14px; right: 14px; width: 132px; height: 132px;
-    border-radius: 50%; background: rgba(12, 24, 20, 0.88);
-    border: 2px solid #38ef7d; overflow: hidden; z-index: 20;
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+    background: rgba(12, 24, 20, 0.9);
+    border: 2px solid #38ef7d;
+    z-index: 20;
   }
   #joy-zone {
-    position: fixed; bottom: 22px; left: 22px; width: 120px; height: 120px;
-    border-radius: 50%; background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.25);
-    z-index: 20; touch-action: none;
+    position: fixed;
+    bottom: 22px;
+    left: 22px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    border: 2px solid rgba(255, 255, 255, 0.28);
+    z-index: 20;
+    touch-action: none;
   }
   #joy-knob {
-    position: absolute; top: 36px; left: 36px; width: 48px; height: 48px;
-    border-radius: 50%; background: rgba(56, 239, 125, 0.88); border: 2px solid #fff;
+    position: absolute;
+    top: 36px;
+    left: 36px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(56, 239, 125, 0.9);
+    border: 2px solid #ffffff;
   }
   #hud-actions {
-    position: fixed; bottom: 18px; right: 18px; z-index: 20;
-    display: flex; gap: 10px; flex-wrap: wrap; max-width: 260px; justify-content: flex-end;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 20;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    max-width: 260px;
+    justify-content: flex-end;
   }
   .act-btn {
-    padding: 12px 15px; border-radius: 12px; border: 2px solid rgba(255,255,255,0.28);
-    background: rgba(22, 30, 40, 0.92); color: #fff; font-weight: 800; font-size: 12px;
-    touch-action: manipulation; cursor: pointer;
+    padding: 12px 15px;
+    border-radius: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    background: rgba(22, 31, 42, 0.92);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 12px;
+    cursor: pointer;
+    touch-action: manipulation;
   }
-  .act-btn:active { transform: scale(0.97); }
+  .act-btn:active {
+    transform: scale(0.97);
+  }
 </style>
 </head>
 <body>
-
-<div id="loading-screen">
-  <div class="top-bar">
-    <div class="pill">THE ZOMBIE</div>
-    <div class="pill" id="weather-badge">CUACA: AUTO • MATAHARI</div>
-  </div>
-
-  <div class="title-wrap">
-    <div class="banner-3d">
-      <h1>THE ZOMBIE</h1>
-      <p>ZOMBI 5D • SURVIVAL BANDAR</p>
-    </div>
-    <div class="start-area">
-      <button id="btn-mulai" type="button" onclick="window.mulaiPermainan()">MULAI</button>
-      <div id="status-note">Sedia dimulakan — tekan MULAI untuk masuk terus ke peta.</div>
-    </div>
-  </div>
-
-  <div class="bottom-bar">
-    <div id="tip-text">Cuaca bertukar automatik (Matahari, Malam, Hujan, Salji) — butang MULAI aktif serta-merta.</div>
-    <div class="bar-track"><div class="bar-fill"></div></div>
-  </div>
-</div>
 
 <div id="game-stage">
   <div id="hud-top">
@@ -124,9 +116,9 @@
   <div id="joy-zone"><div id="joy-knob"></div></div>
 
   <div id="hud-actions">
-    <button class="act-btn" type="button" onclick="window.tukarAutoCuaca()">AUTO CUACA</button>
-    <button class="act-btn" type="button" onclick="window.tukarKenderaan()">GARAJ / HELI</button>
-    <button class="act-btn" type="button" onclick="window.serang()">SERANG / ROKET</button>
+    <button class="act-btn" type="button" onclick="tukarAutoCuaca()">AUTO CUACA</button>
+    <button class="act-btn" type="button" onclick="tukarKenderaan()">GARAJ / HELI</button>
+    <button class="act-btn" type="button" onclick="serang()">SERANG / ROKET</button>
   </div>
 
   <canvas id="world-canvas"></canvas>
@@ -134,7 +126,6 @@
 
 <script>
 (function () {
-  var sudahMula = false;
   var cuacaList = ["Matahari", "Malam", "Hujan", "Salji"];
   var idxCuaca = 0;
   var autoCuaca = true;
@@ -147,14 +138,23 @@
     { nama: "SUV Off-Road", laju: 190, warna: "#8bc34a" },
     { nama: "Trak Pikap", laju: 175, warna: "#ffb74d" },
     { nama: "Kereta Taktikal", laju: 215, warna: "#90a4ae" },
-    { nama: "Helikopter Apache", laju: 280, warna: "#b0bec5" }
+    { nama: "Helikopter Apache", laju: 280, warna: "#cfd8dc" }
   ];
   var idxKenderaan = -1;
 
   var pemain = { x: 0, y: 0, vx: 0, vy: 0, skor: 0, gelombang: 1 };
   var zombi = [];
-  var animId = null;
-  var masaLalu = 0;
+  var masaLalu = performance.now ? performance.now() : Date.now();
+
+  var kanvas = document.getElementById("world-canvas");
+  var ctx = kanvas.getContext("2d");
+  var radar = document.getElementById("radar");
+  var rctx = radar.getContext("2d");
+
+  function larasKanvas() {
+    kanvas.width = window.innerWidth || 360;
+    kanvas.height = window.innerHeight || 640;
+  }
 
   function binaZombi(jumlah) {
     for (var i = 0; i < jumlah; i++) {
@@ -168,47 +168,9 @@
   }
 
   function kemasKiniCuacaUI() {
-    var nama = cuacaList[idxCuaca];
-    var hudW = document.getElementById("hud-weather");
-    var badge = document.getElementById("weather-badge");
-    if (hudW) hudW.textContent = nama;
-    if (badge) badge.textContent = "CUACA: " + (autoCuaca ? "AUTO • " : "") + nama.toUpperCase();
+    document.getElementById("hud-weather").textContent =
+      cuacaList[idxCuaca] + (autoCuaca ? " (Auto)" : " (Manual)");
   }
-
-  function larasKanvas() {
-    var kanvas = document.getElementById("world-canvas");
-    if (!kanvas) return;
-    kanvas.width = window.innerWidth || 360;
-    kanvas.height = window.innerHeight || 640;
-  }
-
-  window.mulaiPermainan = function () {
-    if (sudahMula) return;
-    sudahMula = true;
-
-    try {
-      var skrinLoading = document.getElementById("loading-screen");
-      var pentas = document.getElementById("game-stage");
-      if (skrinLoading) {
-        skrinLoading.style.display = "none";
-        skrinLoading.style.pointerEvents = "none";
-      }
-      if (pentas) {
-        pentas.style.display = "block";
-      }
-      zombi = [];
-      binaZombi(18);
-      larasKanvas();
-      kemasKiniCuacaUI();
-      masaLalu = performance.now ? performance.now() : Date.now();
-      if (!animId) {
-        animId = requestAnimationFrame(gelungPermainan);
-      }
-    } catch (err) {
-      var nota = document.getElementById("status-note");
-      if (nota) nota.textContent = "Ralat mula: " + err.message;
-    }
-  };
 
   window.tukarAutoCuaca = function () {
     autoCuaca = !autoCuaca;
@@ -220,13 +182,12 @@
 
   window.tukarKenderaan = function () {
     idxKenderaan = (idxKenderaan + 1) % kenderaanList.length;
-    var hudK = document.getElementById("hud-vehicle");
-    if (hudK) hudK.textContent = kenderaanList[idxKenderaan].nama;
+    document.getElementById("hud-vehicle").textContent = kenderaanList[idxKenderaan].nama;
   };
 
   window.serang = function () {
     var kena = 0;
-    var radius = (idxKenderaan === kenderaanList.length - 1) ? 210 : 140;
+    var radius = idxKenderaan === kenderaanList.length - 1 ? 210 : 140;
     zombi = zombi.filter(function (z) {
       var d = Math.hypot(z.x - pemain.x, z.y - pemain.y);
       if (d < radius) {
@@ -240,35 +201,15 @@
       pemain.gelombang += 1;
       binaZombi(14 + pemain.gelombang * 3);
     }
-    var hudS = document.getElementById("hud-score");
-    var hudG = document.getElementById("wave-num");
-    if (hudS) hudS.textContent = pemain.skor;
-    if (hudG) hudG.textContent = pemain.gelombang;
+    document.getElementById("hud-score").textContent = pemain.skor;
+    document.getElementById("wave-num").textContent = pemain.gelombang;
   };
 
-  var butangMulai = document.getElementById("btn-mulai");
-  if (butangMulai) {
-    ["pointerdown", "click", "touchend"].forEach(function (jenis) {
-      butangMulai.addEventListener(jenis, function (e) {
-        if (e && typeof e.preventDefault === "function") e.preventDefault();
-        window.mulaiPermainan();
-      }, { passive: false });
-    });
-  }
-
-  document.addEventListener("keydown", function (e) {
-    if (!sudahMula && (e.key === "Enter" || e.key === " ")) {
-      window.mulaiPermainan();
-    }
-  });
-
-  // Joystick sentuhan
   var joyZone = document.getElementById("joy-zone");
   var joyKnob = document.getElementById("joy-knob");
   var joyAktif = false;
 
   function gerakkanJoy(cx, cy) {
-    if (!joyZone || !joyKnob) return;
     var rect = joyZone.getBoundingClientRect();
     var tx = rect.left + rect.width / 2;
     var ty = rect.top + rect.height / 2;
@@ -288,27 +229,23 @@
 
   function resetJoy() {
     joyAktif = false;
-    if (joyKnob) joyKnob.style.transform = "translate(0px, 0px)";
+    joyKnob.style.transform = "translate(0px, 0px)";
     pemain.vx = 0;
     pemain.vy = 0;
   }
 
-  if (joyZone) {
-    joyZone.addEventListener("pointerdown", function (e) {
-      joyAktif = true;
-      gerakkanJoy(e.clientX, e.clientY);
-    });
-    window.addEventListener("pointermove", function (e) {
-      if (joyAktif) gerakkanJoy(e.clientX, e.clientY);
-    });
-    window.addEventListener("pointerup", resetJoy);
-    window.addEventListener("pointercancel", resetJoy);
-  }
-
+  joyZone.addEventListener("pointerdown", function (e) {
+    joyAktif = true;
+    gerakkanJoy(e.clientX, e.clientY);
+  });
+  window.addEventListener("pointermove", function (e) {
+    if (joyAktif) gerakkanJoy(e.clientX, e.clientY);
+  });
+  window.addEventListener("pointerup", resetJoy);
+  window.addEventListener("pointercancel", resetJoy);
   window.addEventListener("resize", larasKanvas);
 
   function gelungPermainan(kini) {
-    if (!sudahMula) return;
     var sekarang = kini || (performance.now ? performance.now() : Date.now());
     var dt = Math.min(0.05, Math.max(0.001, (sekarang - masaLalu) / 1000));
     masaLalu = sekarang;
@@ -322,8 +259,7 @@
           kiraanSaat = 25;
           idxCuaca = (idxCuaca + 1) % cuacaList.length;
         }
-        var timerEl = document.getElementById("auto-timer");
-        if (timerEl) timerEl.textContent = kiraanSaat + "s";
+        document.getElementById("auto-timer").textContent = kiraanSaat + "s";
         kemasKiniCuacaUI();
       }
     }
@@ -338,63 +274,57 @@
       z.y += Math.sin(sudut) * 44 * dt;
     }
 
-    var kanvas = document.getElementById("world-canvas");
-    var radar = document.getElementById("radar");
-    if (kanvas && kanvas.getContext) {
-      var ctx = kanvas.getContext("2d");
-      var namaCuaca = cuacaList[idxCuaca];
-      ctx.fillStyle =
-        namaCuaca === "Malam" ? "#0b1422" :
-        namaCuaca === "Hujan" ? "#263238" :
-        namaCuaca === "Salji" ? "#455a64" : "#2d5a35";
-      ctx.fillRect(0, 0, kanvas.width, kanvas.height);
+    var namaCuaca = cuacaList[idxCuaca];
+    ctx.fillStyle =
+      namaCuaca === "Malam" ? "#0b1422" :
+      namaCuaca === "Hujan" ? "#263238" :
+      namaCuaca === "Salji" ? "#455a64" : "#2d5a35";
+    ctx.fillRect(0, 0, kanvas.width, kanvas.height);
 
-      var ox = kanvas.width / 2 - pemain.x;
-      var oy = kanvas.height / 2 - pemain.y;
+    var ox = kanvas.width / 2 - pemain.x;
+    var oy = kanvas.height / 2 - pemain.y;
 
-      // Jalan utama bersilang
-      ctx.fillStyle = "#37474f";
-      ctx.fillRect(ox - 700, oy - 38, 1400, 76);
-      ctx.fillRect(ox - 38, oy - 700, 76, 1400);
+    ctx.fillStyle = "#37474f";
+    ctx.fillRect(ox - 700, oy - 38, 1400, 76);
+    ctx.fillRect(ox - 38, oy - 700, 76, 1400);
 
-      // Zombi
-      ctx.fillStyle = "#66bb6a";
-      for (var j = 0; j < zombi.length; j++) {
-        ctx.beginPath();
-        ctx.arc(ox + zombi[j].x, oy + zombi[j].y, 10, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // Pemain / Kenderaan
-      ctx.fillStyle = idxKenderaan >= 0 ? kenderaanList[idxKenderaan].warna : "#ffeb3b";
+    ctx.fillStyle = "#66bb6a";
+    for (var j = 0; j < zombi.length; j++) {
       ctx.beginPath();
-      ctx.arc(kanvas.width / 2, kanvas.height / 2, 14, 0, Math.PI * 2);
+      ctx.arc(ox + zombi[j].x, oy + zombi[j].y, 10, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    if (radar && radar.getContext) {
-      var rctx = radar.getContext("2d");
-      rctx.clearRect(0, 0, 132, 132);
-      rctx.fillStyle = "rgba(14, 28, 22, 0.92)";
-      rctx.fillRect(0, 0, 132, 132);
+    ctx.fillStyle = idxKenderaan >= 0 ? kenderaanList[idxKenderaan].warna : "#ffeb3b";
+    ctx.beginPath();
+    ctx.arc(kanvas.width / 2, kanvas.height / 2, 14, 0, Math.PI * 2);
+    ctx.fill();
 
-      rctx.fillStyle = "#ffeb3b";
-      rctx.beginPath();
-      rctx.arc(66, 66, 4, 0, Math.PI * 2);
-      rctx.fill();
+    rctx.clearRect(0, 0, 132, 132);
+    rctx.fillStyle = "rgba(14, 28, 22, 0.92)";
+    rctx.fillRect(0, 0, 132, 132);
 
-      rctx.fillStyle = "#ff5252";
-      for (var k = 0; k < zombi.length; k++) {
-        var rx = 66 + (zombi[k].x - pemain.x) * 0.14;
-        var ry = 66 + (zombi[k].y - pemain.y) * 0.14;
-        if (rx > 4 && rx < 128 && ry > 4 && ry < 128) {
-          rctx.fillRect(rx - 2, ry - 2, 4, 4);
-        }
+    rctx.fillStyle = "#ffeb3b";
+    rctx.beginPath();
+    rctx.arc(66, 66, 4, 0, Math.PI * 2);
+    rctx.fill();
+
+    rctx.fillStyle = "#ff5252";
+    for (var k = 0; k < zombi.length; k++) {
+      var rx = 66 + (zombi[k].x - pemain.x) * 0.14;
+      var ry = 66 + (zombi[k].y - pemain.y) * 0.14;
+      if (rx > 4 && rx < 128 && ry > 4 && ry < 128) {
+        rctx.fillRect(rx - 2, ry - 2, 4, 4);
       }
     }
 
-    animId = requestAnimationFrame(gelungPermainan);
+    requestAnimationFrame(gelungPermainan);
   }
+
+  larasKanvas();
+  kemasKiniCuacaUI();
+  binaZombi(18);
+  requestAnimationFrame(gelungPermainan);
 })();
 </script>
 </body>
