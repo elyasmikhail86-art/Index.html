@@ -5,29 +5,29 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>The Zombie 3D Realistic</title>
+<title>THE ZOMBIE 5D</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none;font-family:sans-serif}
-html,body{width:100%;height:100%;overflow:hidden;background:#090d16;color:#fff}
-#load{position:fixed;inset:0;z-index:999;background:#090d16;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.logo{font-size:40px;font-weight:900;color:#ef4444;text-shadow:0 4px 15px rgba(239,68,68,.7)}
-.bar{width:230px;height:10px;background:#334155;border-radius:10px;overflow:hidden;margin-top:14px}
-.fill{width:0%;height:100%;background:#22c55e;transition:width .15s}
+html,body{width:100%;height:100%;overflow:hidden;background:#050811;color:#fff}
+#load{position:fixed;inset:0;z-index:999;background:radial-gradient(circle,#1e293b,#050811);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.logo{font-size:38px;font-weight:900;color:#ef4444;text-shadow:0 0 25px rgba(239,68,68,.9)}
+.bar{width:230px;height:10px;background:#334155;border-radius:10px;overflow:hidden;margin-top:12px}
+.fill{width:0%;height:100%;background:linear-gradient(90deg,#ef4444,#facc15);transition:width .15s}
 canvas{display:block;width:100%;height:100%}
 .tl{position:fixed;top:10px;left:10px;display:flex;gap:6px;z-index:50;align-items:center}
-.btn{width:38px;height:38px;border-radius:8px;background:rgba(15,23,42,.85);border:1px solid #475569;color:#fff;font-size:16px;font-weight:bold;display:flex;align-items:center;justify-content:center}
-.stat{background:rgba(15,23,42,.85);border:1px solid #334155;padding:6px 10px;border-radius:8px;font-size:12px;display:flex;gap:10px}
+.btn{width:38px;height:38px;border-radius:8px;background:rgba(15,23,42,.88);border:1px solid #64748b;color:#fff;font-size:16px;font-weight:bold;display:flex;align-items:center;justify-content:center}
+.stat{background:rgba(15,23,42,.88);border:1px solid #475569;padding:6px 10px;border-radius:8px;font-size:12px;display:flex;gap:9px}
 .tr{position:fixed;top:10px;right:10px;display:flex;gap:6px;z-index:50}
-.pill{padding:7px 12px;border-radius:16px;background:rgba(15,23,42,.85);border:1px solid #475569;color:#fff;font-size:11px;font-weight:bold}
+.pill{padding:7px 11px;border-radius:16px;background:rgba(15,23,42,.88);border:1px solid #64748b;color:#fff;font-size:11px;font-weight:bold}
 .pill.on{background:#16a34a;border-color:#4ade80}
 #prompt{position:fixed;bottom:130px;left:50%;transform:translateX(-50%);background:#000;border:1px solid #facc15;color:#facc15;padding:7px 14px;border-radius:16px;font-size:12px;font-weight:bold;display:none;z-index:50}
-.joy{position:fixed;bottom:18px;left:18px;width:105px;height:105px;border-radius:50%;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.3);z-index:50;touch-action:none}
-.knob{position:absolute;top:32px;left:32px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.75);pointer-events:none}
-.acts{position:fixed;bottom:18px;right:18px;display:flex;gap:10px;align-items:flex-end;z-index:50}
-.rbtn{width:54px;height:54px;border-radius:50%;background:rgba(15,23,42,.85);border:2px solid rgba(255,255,255,.35);color:#fff;font-size:10px;font-weight:bold;display:flex;align-items:center;justify-content:center}
+.joy{position:fixed;bottom:18px;left:18px;width:105px;height:105px;border-radius:50%;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.35);z-index:50;touch-action:none}
+.knob{position:absolute;top:32px;left:32px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.8);pointer-events:none}
+.acts{position:fixed;bottom:18px;right:18px;display:flex;gap:9px;align-items:flex-end;z-index:50}
+.rbtn{width:52px;height:52px;border-radius:50%;background:rgba(15,23,42,.88);border:2px solid rgba(255,255,255,.35);color:#fff;font-size:10px;font-weight:bold;display:flex;align-items:center;justify-content:center}
 .rbtn.on{background:#ef4444;border-color:#fca5a5}
-.sbtn{width:64px;height:64px;background:rgba(220,38,38,.88);border-color:#fca5a5;font-size:12px}
-.mod{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:200;display:none;align-items:center;justify-content:center;padding:12px}
+.sbtn{width:64px;height:64px;background:rgba(220,38,38,.9);border-color:#fca5a5;font-size:12px}
+.mod{position:fixed;inset:0;background:rgba(0,0,0,.86);z-index:200;display:none;align-items:center;justify-content:center;padding:12px}
 .mbox{background:#1e293b;border:1px solid #475569;border-radius:12px;width:100%;max-width:480px;max-height:85vh;display:flex;flex-direction:column;overflow:hidden}
 .mhead{padding:12px;background:#0f172a;display:flex;justify-content:space-between;align-items:center;font-weight:bold;font-size:14px}
 .mbody{padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;font-size:12px}
@@ -37,15 +37,15 @@ canvas{display:block;width:100%;height:100%}
 </style>
 </head>
 <body>
-<div id="load"><div class="logo">THE ZOMBIE</div><div style="font-size:12px;color:#94a3b8">MOD REALISTIK 3D...</div><div class="bar"><div class="fill" id="fill"></div></div></div>
+<div id="load"><div class="logo">THE ZOMBIE 5D</div><div style="font-size:12px;color:#cbd5e1">MEMUATKAN DUNIA 5D & HELIKOPTER...</div><div class="bar"><div class="fill" id="fill"></div></div></div>
 <canvas id="c"></canvas>
 <div class="tl">
   <div class="btn" onclick="openM('shop')">🛒</div>
   <div class="btn" onclick="openM('menu')">=</div>
   <div class="stat">
     <span style="color:#4ade80">❤️<b id="hp">100</b></span>
-    <span style="color:#facc15">💵$<b id="cash">1500</b></span>
-    <span style="color:#38bdf8">🔫<b id="wpn">Norinco</b></span>
+    <span style="color:#facc15">💵$<b id="cash">2500</b></span>
+    <span style="color:#38bdf8">🔫<b id="wpn">SIG</b></span>
   </div>
 </div>
 <div class="tr">
@@ -56,56 +56,62 @@ canvas{display:block;width:100%;height:100%}
 <div class="joy" id="joy"><div class="knob" id="knob"></div></div>
 <div class="acts">
   <div class="rbtn" id="runB" ontouchstart="setRun(1)" ontouchend="setRun(0)" onmousedown="setRun(1)" onmouseup="setRun(0)">LARI</div>
-  <div class="rbtn" onclick="doJump()">LOMPAT</div>
+  <div class="rbtn" id="jmpB" onclick="doJump()">LOMPAT</div>
   <div class="rbtn sbtn" onclick="shoot()">TEMBAK</div>
 </div>
-<div class="mod" id="menu"><div class="mbox"><div class="mhead"><span>MENU & TETAPAN</span><button class="bbtn" style="background:#ef4444" onclick="closeM('menu')">X</button></div><div class="mbody">
-  <div class="item"><span>Grafik</span><select onchange="st.gfx=this.value"><option value="high" selected>Tinggi 3D</option><option value="low">Lancar</option></select></div>
-  <div class="item"><span>Simpan Data</span><button class="bbtn" onclick="saveG()">Simpan</button></div>
-  <div style="background:#172554;padding:10px;border-radius:8px;line-height:1.4"><b>📲 Add to Home Screen:</b> Tekan ikon <b>tiga titik (⋮)</b> di Chrome > pilih <b>Add to Home screen</b> untuk skrin penuh!</div>
+<div class="mod" id="menu"><div class="mbox"><div class="mhead"><span>MENU & TETAPAN 5D</span><button class="bbtn" style="background:#ef4444" onclick="closeM('menu')">X</button></div><div class="mbody">
+  <div class="item"><span>Grafik 5D</span><select onchange="st.gfx=this.value"><option value="5d" selected>5D Ultra Realistik</option><option value="low">Lancar</option></select></div>
+  <div class="item"><span>Simpan Kemajuan</span><button class="bbtn" onclick="saveG()">Simpan</button></div>
+  <div style="background:#172554;padding:10px;border-radius:8px;line-height:1.4"><b>📲 Add to Home Screen:</b> Tekan ikon <b>tiga titik (⋮)</b> di Chrome > pilih <b>Add to Home screen</b> untuk paparan 100% skrin penuh!</div>
 </div></div></div>
-<div class="mod" id="shop"><div class="mbox"><div class="mhead"><span>KEDAI ($<b id="scash">1500</b>)</span><button class="bbtn" style="background:#ef4444" onclick="closeM('shop')">X</button></div><div class="mbody">
-  <div style="display:flex;gap:6px"><button class="bbtn" style="flex:1;background:#2563eb" onclick="renShop('p')">19 Pistol</button><button class="bbtn" style="flex:1;background:#334155" onclick="renShop('c')">Kereta (Basic - Lanun)</button></div>
+<div class="mod" id="shop"><div class="mbox"><div class="mhead"><span>KEDAI 5D ($<b id="scash">2500</b>)</span><button class="bbtn" style="background:#ef4444" onclick="closeM('shop')">X</button></div><div class="mbody">
+  <div style="display:flex;gap:5px">
+    <button class="bbtn" style="flex:1;background:#2563eb" onclick="renShop('p')">🔫 19 Pistol</button>
+    <button class="bbtn" style="flex:1;background:#334155" onclick="renShop('c')">🏎️ Kereta & Heli</button>
+  </div>
   <div id="slist" style="display:flex;flex-direction:column;gap:6px"></div>
 </div></div></div><script>
 const P=[
-{n:"Norinco (China)",p:0,d:25,r:400},{n:"Kahr Arms (AS)",p:400,d:30,r:380},{n:"Taurus (Brazil)",p:700,d:35,r:360},
-{n:"Canik (Turkiye)",p:1100,d:40,r:340},{n:"Ruger (AS)",p:1500,d:45,r:320},{n:"Springfield Armory (AS)",p:2000,d:50,r:300},
-{n:"Browning (Belgium/AS)",p:2600,d:55,r:280},{n:"Steyr Arms (Austria)",p:3200,d:62,r:265},{n:"Tanfoglio (Itali)",p:3900,d:70,r:250},
-{n:"Walther (Jerman)",p:4700,d:78,r:235},{n:"CZ (Czech)",p:5600,d:86,r:220},{n:"Beretta (Itali)",p:6600,d:95,r:205},
-{n:"Smith & Wesson (AS)",p:7800,d:105,r:190},{n:"Colt (AS)",p:9200,d:118,r:175},{n:"Kimber (AS)",p:11000,d:130,r:160},
-{n:"IWI (Israel)",p:13500,d:145,r:145},{n:"FN Herstal (Belgium)",p:16500,d:165,r:130},{n:"H&K (Jerman)",p:20000,d:190,r:115},
-{n:"SIG Sauer (Swiss/Jerman) [TERHEBAT]",p:30000,d:250,r:90}
+{n:"SIG Sauer (Swiss/Jerman)",p:0,d:30,r:380},{n:"Beretta (Itali)",p:500,d:35,r:360},{n:"Colt (AS)",p:900,d:42,r:340},
+{n:"Smith & Wesson (AS)",p:1400,d:48,r:320},{n:"Ruger (AS)",p:2000,d:55,r:300},{n:"CZ - Česká Zbrojovka (Czech)",p:2800,d:62,r:280},
+{n:"FN Herstal (Belgium)",p:3800,d:70,r:265},{n:"Heckler & Koch / H&K (Jerman)",p:5000,d:80,r:250},{n:"Walther (Jerman)",p:6500,d:90,r:235},
+{n:"Taurus (Brazil)",p:8200,d:100,r:220},{n:"Springfield Armory (AS)",p:10500,d:112,r:205},{n:"Steyr Arms (Austria)",p:13000,d:125,r:190},
+{n:"Canik (Turkiye)",p:16000,d:140,r:175},{n:"Browning (Belgium/AS)",p:20000,d:158,r:160},{n:"Kimber (AS)",p:25000,d:178,r:145},
+{n:"Tanfoglio (Itali)",p:32000,d:200,r:130},{n:"IWI (Israel)",p:42000,d:230,r:115},{n:"Kahr Arms (AS)",p:55000,d:265,r:100},
+{n:"Norinco Golden Dragon (China) [PALING HEBAT]",p:100000,d:380,r:80}
 ];
-const C=[
-{n:"Kereta Basic Sedan",p:1000,s:6,c:"#94a3b8"},{n:"Pickup 4x4",p:3500,s:7.5,c:"#15803d"},
-{n:"SUV Perisai",p:8000,s:9,c:"#475569"},{n:"Kereta Sport GT",p:18000,s:11,c:"#ef4444"},
-{n:"Kereta Lanun / Hypercar [PALING POWER]",p:50000,s:14.5,c:"#facc15"}
+const V=[
+{n:"Kereta Basic Sedan",p:1500,s:6.5,c:"#94a3b8",t:"car"},
+{n:"Trak Pikap 4x4 Offroad",p:5000,s:8.2,c:"#15803d",t:"car"},
+{n:"SUV Perisai Taktikal",p:15000,s:9.8,c:"#475569",t:"car"},
+{n:"Kereta Sport Turbo GT",p:35000,s:12.0,c:"#ef4444",t:"car"},
+{n:"Kereta Lanun / Hypercar Emas [PALING HEBAT]",p:150000,s:16.5,c:"#facc15",t:"car"},
+{n:"🚁 Helikopter Tempur Apache [HARGA MAHAL]",p:500000,s:22.0,c:"#38bdf8",t:"heli"}
 ];
-let st={cash:1500,hp:100,op:["Norinco (China)"],cp:P[0],oc:[],ac:null,inC:false,as:true,gfx:"high"};
-try{let s=JSON.parse(localStorage.getItem("tz3d"));if(s)st={...st,...s};}catch(e){}
+let st={cash:2500,hp:100,op:["SIG Sauer (Swiss/Jerman)"],cp:P[0],ov:[],av:null,inV:false,as:true,gfx:"5d"};
+try{let s=JSON.parse(localStorage.getItem("tz5d"));if(s)st={...st,...s};}catch(e){}
 
 let pr=0,li=setInterval(()=>{pr+=25;document.getElementById("fill").style.width=pr+"%";if(pr>=100){clearInterval(li);setTimeout(()=>document.getElementById("load").style.display="none",200);}},140);
 const cv=document.getElementById("c"),ctx=cv.getContext("2d");
 function rsz(){cv.width=innerWidth;cv.height=innerHeight;}addEventListener("resize",rsz);rsz();
 
-// 3D World Objects (x: kiri/kanan, z: kedalaman depan/belakang)
-const pl={x:0,z:0,a:0,s:0.18,run:0,jy:0,jv:0,walkT:0};
-const trees=[];for(let i=0;i<60;i++)trees.push({x:(Math.random()-.5)*140,z:(Math.random()-.5)*140,h:5+Math.random()*3});
+const pl={x:0,z:0,a:0,s:0.2,run:0,jy:0,jv:0,walkT:0,shake:0};
+const trees=[];for(let i=0;i<90;i++){let tx=(Math.random()-.5)*220,tz=(Math.random()-.5)*220;if(Math.abs(tx-35)>12)trees.push({x:tx,z:tz,h:5+Math.random()*3.5});}
+const grass=[];for(let i=0;i<160;i++)grass.push({x:(Math.random()-.5)*180,z:(Math.random()-.5)*180});
 const houses=[
-{x:-18,z:25,o:0,l:0,loot:"Colt (AS)",t:0},
-{x:22,z:35,o:0,l:1,loot:"Beretta (Itali)",t:0},
-{x:0,z:-30,o:0,l:0,loot:"Wang $2500",t:0}
+{x:-20,z:26,o:0,l:0,loot:"Colt (AS)",t:0},
+{x:18,z:38,o:0,l:1,loot:"Beretta (Itali)",t:0},
+{x:-15,z:-32,o:0,l:0,loot:"Wang $5000",t:0}
 ];
-let zm=[],bl=[],ls=0,jx=0,jy=0,nh=null,flash=0;
+let zm=[],ls=0,jx=0,jy=0,nh=null,flash=0,rotorA=0;
 
-// Zombi muncul di hadapan pemain & mengejar terus ke muka kamera
+// Zombi muncul dekat & kejar terus ke depan muka
 setInterval(()=>{
-if(zm.length<18){
-let spread=(Math.random()-.5)*1.3,dist=28+Math.random()*18;
-zm.push({x:pl.x+Math.sin(pl.a+spread)*dist,z:pl.z+Math.cos(pl.a+spread)*dist,hp:70,m:70,s:0.09+Math.random()*0.05,step:Math.random()*6});
+if(zm.length<20){
+let sp=(Math.random()-.5)*1.1,dist=20+Math.random()*16;
+zm.push({x:pl.x+Math.sin(pl.a+sp)*dist,z:pl.z+Math.cos(pl.a+sp)*dist,hp:80,m:80,s:0.11+Math.random()*0.06,step:Math.random()*6});
 }
-},1600);
+},1400);
 
 const je=document.getElementById("joy"),kb=document.getElementById("knob");let ja=0;
 je.addEventListener("touchstart",e=>{ja=1;hj(e.touches[0]);});
@@ -114,84 +120,92 @@ je.addEventListener("touchend",()=>{ja=0;jx=0;jy=0;kb.style.transform="translate
 function hj(t){let r=je.getBoundingClientRect(),dx=t.clientX-(r.left+r.width/2),dy=t.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy);if(d>34){dx=dx/d*34;dy=dy/d*34;}kb.style.transform=`translate(${dx}px,${dy}px)`;jx=dx/34;jy=dy/34;}
 
 function setRun(v){pl.run=v;document.getElementById("runB").classList.toggle("on",!!v);}
-function doJump(){if(pl.jy===0)pl.jv=0.25;}
+function doJump(){
+if(st.inV&&st.av&&st.av.t==="heli"){pl.jy=Math.min(14,pl.jy+2.5);return;}
+if(pl.jy===0)pl.jv=0.28;
+}
 function togAS(){st.as=!st.as;let b=document.getElementById("asBtn");b.textContent="Auto Shoot: "+(st.as?"ON":"OFF");b.classList.toggle("on",st.as);}
 function togFS(){if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});else document.exitFullscreen().catch(()=>{});}
 
 function shoot(){
-let now=Date.now();if(now-ls<st.cp.r)return;ls=now;flash=3;
-let target=null,minD=32;
+let now=Date.now();if(now-ls<st.cp.r)return;ls=now;flash=3;pl.shake=4;
+let target=null,minD=34;
 zm.forEach(z=>{let d=Math.hypot(z.x-pl.x,z.z-pl.z);if(d<minD){minD=d;target=z;}});
 if(target){
-target.hp-=st.cp.d;
-target.x-=Math.sin(pl.a)*0.4;target.z-=Math.cos(pl.a)*0.4;
-if(target.hp<=0){zm.splice(zm.indexOf(target),1);st.cash+=150;upd();}
+target.hp-=st.cp.d;target.x-=Math.sin(pl.a)*0.5;target.z-=Math.cos(pl.a)*0.5;
+if(target.hp<=0){zm.splice(zm.indexOf(target),1);st.cash+=250;upd();}
 }
 }
 function doInteract(){
 if(!nh)return;
 if(nh.l){nh.l=0;nh.o=1;}else nh.o=!nh.o;
-if(nh.o&&!nh.t){nh.t=1;if(nh.loot.includes("Wang"))st.cash+=2500;else{let f=P.find(x=>x.n===nh.loot);if(f&&!st.op.includes(f.n)){st.op.push(f.n);st.cp=f;}}upd();}
+if(nh.o&&!nh.t){nh.t=1;if(nh.loot.includes("Wang"))st.cash+=5000;else{let f=P.find(x=>x.n===nh.loot);if(f&&!st.op.includes(f.n)){st.op.push(f.n);st.cp=f;}}upd();}
 }
 function upd(){
 document.getElementById("hp").textContent=Math.ceil(st.hp);
-document.getElementById("cash").textContent=st.cash;
-document.getElementById("scash").textContent=st.cash;
+document.getElementById("cash").textContent=st.cash.toLocaleString();
+document.getElementById("scash").textContent=st.cash.toLocaleString();
 document.getElementById("wpn").textContent=st.cp.n.split(" ")[0];
 }upd();
 
-// Fungsi unjuran 3D perspektif
 function proj(wx,wz){
 let dx=wx-pl.x,dz=wz-pl.z;
 let rx=dx*Math.cos(-pl.a)-dz*Math.sin(-pl.a);
 let rz=dx*Math.sin(-pl.a)+dz*Math.cos(-pl.a);
-if(rz<=0.5)return null;
-let fov=cv.height*0.85,sc=fov/rz;
-return{sx:cv.width/2+rx*sc,sy:cv.height*0.52+(2.2-pl.jy)*sc,sc:sc,rz:rz};
+if(rz<=0.4)return null;
+let fov=cv.height*0.88,sc=fov/rz;
+return{sx:cv.width/2+rx*sc,sy:cv.height*0.52+(2.2+pl.jy)*sc,sc:sc,rz:rz};
 }
 
 function loop(){
-// Kawalan arah & gerak ke depan/belakang
-if(Math.abs(jx)>0.15)pl.a+=jx*0.045;
-let spd=st.inC&&st.ac?(st.ac.s*0.045):(pl.run?pl.s*1.7:pl.s);
-if(jy<-0.15){
-pl.x+=Math.sin(pl.a)*spd*(-jy);
-pl.z+=Math.cos(pl.a)*spd*(-jy);
-pl.walkT+=0.25;
-}else if(jy>0.15){
-pl.x-=Math.sin(pl.a)*spd*0.6*jy;
-pl.z-=Math.cos(pl.a)*spd*0.6*jy;
-pl.walkT+=0.2;
-}
-if(pl.jy>0||pl.jv>0){pl.jy+=pl.jv;pl.jv-=0.02;if(pl.jy<=0){pl.jy=0;pl.jv=0;}}
+if(Math.abs(jx)>0.15)pl.a+=jx*0.048;
+let isHeli=st.inV&&st.av&&st.av.t==="heli";
+let spd=st.inV&&st.av?(st.av.s*0.045):(pl.run?pl.s*1.75:pl.s);
+if(jy<-0.15){pl.x+=Math.sin(pl.a)*spd*(-jy);pl.z+=Math.cos(pl.a)*spd*(-jy);pl.walkT+=0.26;}
+else if(jy>0.15){pl.x-=Math.sin(pl.a)*spd*0.6*jy;pl.z-=Math.cos(pl.a)*spd*0.6*jy;pl.walkT+=0.2;}
 
-// Semak jarak pintu rumah
+if(isHeli){if(pl.jy<4)pl.jy+=0.12;rotorA+=0.6;document.getElementById("jmpB").textContent="NAIK";}
+else{
+document.getElementById("jmpB").textContent="LOMPAT";
+if(pl.jy>0||pl.jv>0){pl.jy+=pl.jv;pl.jv-=0.022;if(pl.jy<=0){pl.jy=0;pl.jv=0;}}
+}
+
 nh=null;let pe=document.getElementById("prompt");
-houses.forEach(h=>{if(Math.hypot(pl.x-h.x,pl.z-h.z)<6.5){nh=h;pe.style.display="block";pe.textContent=h.l?"🔑 Buka Kunci & Pintu":(h.o?"🚪 Tutup Pintu":"🚪 Buka Pintu");}});
+houses.forEach(h=>{if(Math.hypot(pl.x-h.x,pl.z-h.z)<7&&pl.jy<2){nh=h;pe.style.display="block";pe.textContent=h.l?"🔑 Buka Kunci & Pintu":(h.o?"🚪 Tutup Pintu":"🚪 Buka Pintu");}});
 if(!nh)pe.style.display="none";
 
-if(st.as&&zm.some(z=>Math.hypot(z.x-pl.x,z.z-pl.z)<26))shoot();
+if(st.as&&zm.some(z=>Math.hypot(z.x-pl.x,z.z-pl.z)<28))shoot();
 
-// Zombi kejar terus ke depan muka pemain
+// Zombi kejar dekat-dekat depan muka
 zm.forEach((z,i)=>{
 let ang=Math.atan2(pl.x-z.x,pl.z-z.z);
-z.x+=Math.sin(ang)*z.s;z.z+=Math.cos(ang)*z.s;z.step+=0.18;
+z.x+=Math.sin(ang)*z.s;z.z+=Math.cos(ang)*z.s;z.step+=0.2;
 let d=Math.hypot(pl.x-z.x,pl.z-z.z);
-if(d<1.8){
-if(st.inC&&jy<-0.2){zm.splice(i,1);st.cash+=150;upd();}
-else if(pl.jy<0.4){st.hp=Math.max(0,st.hp-.25);if(st.hp<=0){st.hp=100;pl.x=0;pl.z=0;}upd();}
+if(d<1.6){
+if(st.inV&&!isHeli&&jy<-0.2){zm.splice(i,1);st.cash+=250;pl.shake=6;upd();}
+else if(pl.jy<0.6){st.hp=Math.max(0,st.hp-.3);pl.shake=5;if(st.hp<=0){st.hp=100;pl.x=0;pl.z=0;}upd();}
 }
 });
 
-// Lukis Langit & Tanah 3D
-let hor=cv.height*0.52;
-let sky=ctx.createLinearGradient(0,0,0,hor);sky.addColorStop(0,"#0f172a");sky.addColorStop(1,"#334155");
+ctx.save();
+if(pl.shake>0){ctx.translate((Math.random()-.5)*pl.shake*2,(Math.random()-.5)*pl.shake*2);pl.shake*=0.8;}
+
+// Langit 5D & Tanah Rumput Luas
+let hor=cv.height*(0.52+pl.jy*0.015);
+let sky=ctx.createLinearGradient(0,0,0,hor);sky.addColorStop(0,"#020617");sky.addColorStop(0.6,"#1e293b");sky.addColorStop(1,"#475569");
 ctx.fillStyle=sky;ctx.fillRect(0,0,cv.width,hor);
-let grd=ctx.createLinearGradient(0,hor,0,cv.height);grd.addColorStop(0,"#14532d");grd.addColorStop(1,"#052e16");
+let grd=ctx.createLinearGradient(0,hor,0,cv.height);grd.addColorStop(0,"#15803d");grd.addColorStop(1,"#052e16");
 ctx.fillStyle=grd;ctx.fillRect(0,hor,cv.width,cv.height-hor);
 
-// Kumpul semua objek untuk susunan jarak (jauh -> dekat)
+// Sungai Luas di Peta (x sekitar 35)
+for(let rz=2;rz<85;rz+=4){
+let p1=proj(28,pl.z+rz),p2=proj(42,pl.z+rz);
+if(p1&&p2){ctx.fillStyle="rgba(2,132,199,0.75)";ctx.fillRect(p1.sx,p1.sy-p1.sc*0.2,p2.sx-p1.sx,p1.sc*0.4);}
+}
+
+// Kumpul objek 3D/5D
 let objs=[];
+grass.forEach(g=>objs.push({type:"grass",x:g.x,z:g.z}));
 trees.forEach(t=>objs.push({type:"tree",x:t.x,z:t.z,h:t.h}));
 houses.forEach(h=>objs.push({type:"house",data:h,x:h.x,z:h.z}));
 zm.forEach(z=>objs.push({type:"zombie",data:z,x:z.x,z:z.z}));
@@ -199,61 +213,41 @@ objs.forEach(o=>{o.dist=Math.hypot(o.x-pl.x,o.z-pl.z);});
 objs.sort((a,b)=>b.dist-a.dist);
 
 objs.forEach(o=>{
-let p=proj(o.x,o.z);if(!p||p.rz>90)return;
-if(o.type==="tree"){
-let w=p.sc*0.5,h=p.sc*o.h;
-ctx.fillStyle="#451a03";ctx.fillRect(p.sx-w*0.2,p.sy-h*0.4,w*0.4,h*0.4);
-ctx.fillStyle="#166534";ctx.beginPath();ctx.arc(p.sx,p.sy-h*0.65,w*1.3,0,6.28);ctx.fill();
+let p=proj(o.x,o.z);if(!p||p.rz>95)return;
+if(o.type==="grass"){
+ctx.fillStyle="#22c55e";ctx.fillRect(p.sx,p.sy-p.sc*0.25,p.sc*0.08,p.sc*0.25);
+}else if(o.type==="tree"){
+let w=p.sc*0.55,h=p.sc*o.h;
+ctx.fillStyle="rgba(0,0,0,0.35)";ctx.beginPath();ctx.ellipse(p.sx,p.sy,w*1.2,w*0.3,0,0,6.28);ctx.fill();
+ctx.fillStyle="#451a03";ctx.fillRect(p.sx-w*0.2,p.sy-h*0.45,w*0.4,h*0.45);
+ctx.fillStyle="#14532d";ctx.beginPath();ctx.arc(p.sx,p.sy-h*0.68,w*1.35,0,6.28);ctx.fill();
+ctx.fillStyle="#16a34a";ctx.beginPath();ctx.arc(p.sx-w*0.3,p.sy-h*0.75,w*0.9,0,6.28);ctx.fill();
 }else if(o.type==="house"){
-let h=o.data,w=p.sc*5.5,hh=p.sc*3.6;
-ctx.fillStyle="#475569";ctx.fillRect(p.sx-w/2,p.sy-hh,w,hh);
-ctx.fillStyle="#1e293b";ctx.beginPath();ctx.moveTo(p.sx-w*0.58,p.sy-hh);ctx.lineTo(p.sx,p.sy-hh*1.4);ctx.lineTo(p.sx+w*0.58,p.sy-hh);ctx.fill();
+let h=o.data,w=p.sc*5.8,hh=p.sc*3.8;
+ctx.fillStyle="#334155";ctx.fillRect(p.sx-w/2,p.sy-hh,w,hh);
+ctx.fillStyle="#0f172a";ctx.beginPath();ctx.moveTo(p.sx-w*0.58,p.sy-hh);ctx.lineTo(p.sx,p.sy-hh*1.42);ctx.lineTo(p.sx+w*0.58,p.sy-hh);ctx.fill();
 ctx.fillStyle=h.l?"#ef4444":(h.o?"#22c55e":"#f59e0b");
 ctx.fillRect(p.sx-w*0.14,p.sy-hh*0.55,w*0.28,hh*0.55);
 }else if(o.type==="zombie"){
-// Lukis Zombi Realistik Kejar Depan-Depan
-let z=o.data,s=p.sc,bob=Math.sin(z.step)*s*0.12;
-// Kaki & Badan
-ctx.fillStyle="#1e3a8a";ctx.fillRect(p.sx-s*0.28,p.sy-s*0.9,s*0.22,s*0.9);ctx.fillRect(p.sx+s*0.06,p.sy-s*0.9,s*0.22,s*0.9);
-ctx.fillStyle="#374151";ctx.fillRect(p.sx-s*0.35,p.sy-s*1.85+bob,s*0.7,s*0.98);
-// Tangan Zombi Terhulur Ke Depan
-ctx.fillStyle="#4d7c0f";ctx.fillRect(p.sx-s*0.52,p.sy-s*1.75+bob,s*0.18,s*0.75);ctx.fillRect(p.sx+s*0.34,p.sy-s*1.75+bob,s*0.18,s*0.75);
-// Kepala & Mata Merah Menyala
-ctx.fillStyle="#65a30d";ctx.beginPath();ctx.arc(p.sx,p.sy-s*2.15+bob,s*0.32,0,6.28);ctx.fill();
-ctx.fillStyle="#ef4444";ctx.beginPath();ctx.arc(p.sx-s*0.11,p.sy-s*2.18+bob,s*0.06,0,6.28);ctx.arc(p.sx+s*0.11,p.sy-s*2.18+bob,s*0.06,0,6.28);ctx.fill();
-// Bar Nyawa
-ctx.fillStyle="#7f1d1d";ctx.fillRect(p.sx-s*0.4,p.sy-s*2.65,s*0.8,s*0.1);
-ctx.fillStyle="#ef4444";ctx.fillRect(p.sx-s*0.4,p.sy-s*2.65,s*0.8*(z.hp/z.m),s*0.1);
+let z=o.data,s=p.sc,bob=Math.sin(z.step)*s*0.14;
+ctx.fillStyle="rgba(0,0,0,0.4)";ctx.beginPath();ctx.ellipse(p.sx,p.sy,s*0.45,s*0.15,0,0,6.28);ctx.fill();
+ctx.fillStyle="#1e3a8a";ctx.fillRect(p.sx-s*0.28,p.sy-s*0.95,s*0.22,s*0.95);ctx.fillRect(p.sx+s*0.06,p.sy-s*0.95,s*0.22,s*0.95);
+ctx.fillStyle="#1f2937";ctx.fillRect(p.sx-s*0.36,p.sy-s*1.9+bob,s*0.72,s*1.0);
+ctx.fillStyle="#4d7c0f";ctx.fillRect(p.sx-s*0.55,p.sy-s*1.8+bob,s*0.2,s*0.8);ctx.fillRect(p.sx+s*0.35,p.sy-s*1.8+bob,s*0.2,s*0.8);
+ctx.fillStyle="#65a30d";ctx.beginPath();ctx.arc(p.sx,p.sy-s*2.2+bob,s*0.34,0,6.28);ctx.fill();
+ctx.fillStyle="#ef4444";ctx.beginPath();ctx.arc(p.sx-s*0.12,p.sy-s*2.23+bob,s*0.07,0,6.28);ctx.arc(p.sx+s*0.12,p.sy-s*2.23+bob,s*0.07,0,6.28);ctx.fill();
+ctx.fillStyle="#7f1d1d";ctx.fillRect(p.sx-s*0.4,p.sy-s*2.7,s*0.8,s*0.1);
+ctx.fillStyle="#ef4444";ctx.fillRect(p.sx-s*0.4,p.sy-s*2.7,s*0.8*(z.hp/z.m),s*0.1);
 }
 });
 
-// Lukis Watak Orang Sebenar / Kereta Sebenar di Hadapan Skrin
+// Paparan Pemain / Kereta / Helikopter 5D
 let bobP=Math.sin(pl.walkT)*6;
-if(st.inC&&st.ac){
-// Paparan Memandu Kereta Sebenar (Stereng & Hud Kereta)
-ctx.fillStyle=st.ac.c;ctx.beginPath();ctx.moveTo(cv.width*0.15,cv.height);ctx.lineTo(cv.width*0.28,cv.height*0.74);ctx.lineTo(cv.width*0.72,cv.height*0.74);ctx.lineTo(cv.width*0.85,cv.height);ctx.fill();
-ctx.fillStyle="#0f172a";ctx.fillRect(cv.width*0.22,cv.height*0.82,cv.width*0.56,cv.height*0.18);
-// Stereng Kereta
-ctx.strokeStyle="#cbd5e1";ctx.lineWidth=10;ctx.beginPath();ctx.arc(cv.width*0.38,cv.height*0.88,48,0,6.28);ctx.stroke();
-}else{
-// Paparan Watak Manusia Sebenar (Dari Belakang + Tangan Pegang Pistol)
-let cx=cv.width*0.46,by=cv.height+bobP;
-ctx.fillStyle="#1e293b";ctx.fillRect(cx-24,by-85,20,85);ctx.fillRect(cx+4,by-85,20,85); // Seluar
-ctx.fillStyle="#2563eb";ctx.fillRect(cx-30,by-165,60,82); // Baju
-ctx.fillStyle="#fcd34d";ctx.beginPath();ctx.arc(cx,by-192,24,0,6.28);ctx.fill(); // Kepala
-ctx.fillStyle="#0f172a";ctx.beginPath();ctx.arc(cx,by-196,24,Math.PI,0);ctx.fill(); // Rambut
-// Tangan Kanan & Pistol
-ctx.fillStyle="#fcd34d";ctx.fillRect(cx+30,by-155,16,45);
-ctx.fillStyle="#94a3b8";ctx.fillRect(cx+32,by-175,10,28);
-if(flash>0){flash--;ctx.fillStyle="#facc15";ctx.beginPath();ctx.arc(cx+37,by-185,18,0,6.28);ctx.fill();}
-}
-
-requestAnimationFrame(loop);
-}loop();
-
-function openM(id){document.getElementById(id).style.display="flex";if(id==="shop")renShop("p");}
-function closeM(id){document.getElementById(id).style.display="none";}
-function saveG(){localStorage.setItem("tz3d",JSON.stringify(st));alert("Data 3D Disimpan!");}
-function renShop(t){
-let sl=document.getElementById("slist");sl.innerHTML="";
+if(isHeli){
+// Kokpit & Kipas Helikopter Berpusing di Atas
+ctx.strokeStyle="rgba(226,232,240,0.45)";ctx.lineWidth=6;
+ctx.beginPath();ctx.moveTo(cv.width/2-Math.cos(rotorA)*260,35);ctx.lineTo(cv.width/2+Math.cos(rotorA)*260,35);ctx.stroke();
+ctx.fillStyle="#0f172a";ctx.fillRect(cv.width*0.15,cv.height*0.78,cv.width*0.7,cv.height*0.22);
+ctx.fillStyle="#38bdf8";ctx.font="bold 13px sans-serif";ctx.fillText("🚁 HELIKOPTER TEMPUR | KETINGGIAN: "+Math.round(pl.jy*10)+"M",cv.width*0.28,cv.height*0.88);
+}else if(st.inV&&st.av){
 
