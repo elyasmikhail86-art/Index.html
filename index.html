@@ -6,68 +6,65 @@
 <title>THE ZOMBIE — Zombi 5D</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
-  html, body { width: 100%; height: 100%; overflow: hidden; background: #0d131a; font-family: Arial, Helvetica, sans-serif; color: #fff; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #0c1218; font-family: Arial, Helvetica, sans-serif; color: #fff; }
+
   #loading-screen {
     position: fixed; inset: 0; z-index: 9999;
     display: flex; flex-direction: column; justify-content: space-between;
-    background: radial-gradient(circle at 50% 35%, #2b3a4a 0%, #151e27 65%, #0b1015 100%);
+    background: radial-gradient(circle at 50% 35%, #243444 0%, #111820 68%, #080c10 100%);
   }
-  .top-bar { padding: 14px; display: flex; gap: 10px; align-items: center; }
+  .top-bar { padding: 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
   .pill {
-    background: rgba(15, 20, 26, 0.78); border: 1px solid rgba(255,255,255,0.18);
+    background: rgba(12, 18, 24, 0.85); border: 1px solid rgba(255,255,255,0.2);
     border-radius: 999px; padding: 8px 14px; font-weight: 700; font-size: 13px;
   }
-  .title-wrap {
-    text-align: center; padding: 12px 16px; margin: auto 0;
-  }
+  .title-wrap { text-align: center; padding: 12px 16px; margin: auto 0; }
   .banner-3d {
-    display: inline-block; padding: 14px 26px; border-radius: 18px;
-    background: linear-gradient(180deg, #ff6b2b 0%, #c82318 100%);
+    display: inline-block; padding: 16px 28px; border-radius: 18px;
+    background: linear-gradient(180deg, #ff5722 0%, #b71c1c 100%);
     border: 3px solid #ffe082;
-    box-shadow: 0 8px 0 #6e100a, 0 16px 32px rgba(0,0,0,0.65);
+    box-shadow: 0 8px 0 #5b0909, 0 18px 32px rgba(0,0,0,0.65);
     transform: rotate(-2deg);
   }
   .banner-3d h1 {
-    font-size: clamp(32px, 8vw, 64px); letter-spacing: 3px;
-    text-shadow: 0 4px 0 #4d0905, 0 0 18px rgba(255,190,60,0.5);
+    font-size: clamp(32px, 8vw, 62px); letter-spacing: 3px;
+    text-shadow: 0 4px 0 #420505, 0 0 18px rgba(255,193,7,0.45);
   }
   .banner-3d p { font-size: 13px; font-weight: 700; color: #fff3c4; margin-top: 4px; }
-  .start-area { margin-top: 22px; }
+
+  .start-area { margin-top: 24px; }
   #btn-mulai {
     appearance: none; -webkit-appearance: none; cursor: pointer;
     background: linear-gradient(180deg, #38ef7d 0%, #11998e 100%);
-    color: #06211c; border: 3px solid #c8ffe0; border-radius: 14px;
-    padding: 15px 44px; font-size: 22px; font-weight: 900; letter-spacing: 2px;
-    box-shadow: 0 6px 0 #085c54, 0 12px 24px rgba(0,0,0,0.55);
+    color: #05201a; border: 3px solid #d4ffe6; border-radius: 14px;
+    padding: 15px 46px; font-size: 22px; font-weight: 900; letter-spacing: 2px;
+    box-shadow: 0 6px 0 #07544c, 0 12px 24px rgba(0,0,0,0.55);
     touch-action: manipulation; position: relative; z-index: 10000;
   }
-  #btn-mulai:active { transform: translateY(4px); box-shadow: 0 2px 0 #085c54; }
+  #btn-mulai:active { transform: translateY(4px); box-shadow: 0 2px 0 #07544c; }
+
+  #status-note {
+    margin-top: 12px; font-size: 12px; color: #b0bec5; min-height: 18px;
+  }
+
   .bottom-bar {
-    background: rgba(10, 14, 19, 0.92); border-top: 1px solid rgba(255,255,255,0.14);
+    background: rgba(9, 13, 18, 0.94); border-top: 1px solid rgba(255,255,255,0.14);
     padding: 14px 18px 18px; text-align: center;
   }
-  #tip-text { font-size: 14px; color: #e6edf3; margin-bottom: 10px; }
-  .bar-track { width: 100%; max-width: 560px; height: 8px; margin: 0 auto; background: rgba(255,255,255,0.15); border-radius: 999px; overflow: hidden; }
+  #tip-text { font-size: 14px; color: #eceff1; margin-bottom: 10px; }
+  .bar-track { width: 100%; max-width: 560px; height: 8px; margin: 0 auto; background: rgba(255,255,255,0.14); border-radius: 999px; overflow: hidden; }
   .bar-fill { width: 100%; height: 100%; background: linear-gradient(90deg, #ff9800, #38ef7d); }
+
   #game-stage { display: none; width: 100%; height: 100%; position: relative; }
-  #radar {
-    position: fixed; top: 14px; right: 14px; width: 132px; height: 132px;
-    border-radius: 50%; background: rgba(12, 24, 20, 0.85);
-    border: 2px solid #38ef7d; overflow: hidden; z-index: 20;
-  }
   #hud-top {
     position: fixed; top: 14px; left: 14px; z-index: 20;
-    background: rgba(12, 16, 22, 0.8); border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(11, 16, 22, 0.84); border: 1px solid rgba(255,255,255,0.18);
     border-radius: 12px; padding: 10px 14px; font-size: 13px; line-height: 1.5;
   }
-  #hud-actions {
-    position: fixed; bottom: 18px; right: 18px; z-index: 20;
-    display: flex; gap: 10px; flex-wrap: wrap; max-width: 240px; justify-content: flex-end;
-  }
-  .act-btn {
-    padding: 12px 16px; border-radius: 12px; border: 2px solid rgba(255,255,255,0.3);
-    background: rgba(24, 32, 42, 0.9); color: #fff; font-weight: 800; font-size: 13px;
-    touch-action: manipulation;
+  #radar {
+    position: fixed; top: 14px; right: 14px; width: 132px; height: 132px;
+    border-radius: 50%; background: rgba(12, 24, 20, 0.88);
+    border: 2px solid #38ef7d; overflow: hidden; z-index: 20;
   }
   #joy-zone {
     position: fixed; bottom: 22px; left: 22px; width: 120px; height: 120px;
@@ -76,8 +73,18 @@
   }
   #joy-knob {
     position: absolute; top: 36px; left: 36px; width: 48px; height: 48px;
-    border-radius: 50%; background: rgba(56, 239, 125, 0.85); border: 2px solid #fff;
+    border-radius: 50%; background: rgba(56, 239, 125, 0.88); border: 2px solid #fff;
   }
+  #hud-actions {
+    position: fixed; bottom: 18px; right: 18px; z-index: 20;
+    display: flex; gap: 10px; flex-wrap: wrap; max-width: 260px; justify-content: flex-end;
+  }
+  .act-btn {
+    padding: 12px 15px; border-radius: 12px; border: 2px solid rgba(255,255,255,0.28);
+    background: rgba(22, 30, 40, 0.92); color: #fff; font-weight: 800; font-size: 12px;
+    touch-action: manipulation; cursor: pointer;
+  }
+  .act-btn:active { transform: scale(0.97); }
 </style>
 </head>
 <body>
@@ -85,7 +92,7 @@
 <div id="loading-screen">
   <div class="top-bar">
     <div class="pill">THE ZOMBIE</div>
-    <div class="pill" id="weather-badge">CUACA: AUTO</div>
+    <div class="pill" id="weather-badge">CUACA: AUTO • MATAHARI</div>
   </div>
 
   <div class="title-wrap">
@@ -94,12 +101,13 @@
       <p>ZOMBI 5D • SURVIVAL BANDAR</p>
     </div>
     <div class="start-area">
-      <button id="btn-mulai" type="button" onclick="startGame()">MULAI</button>
+      <button id="btn-mulai" type="button" onclick="window.mulaiPermainan()">MULAI</button>
+      <div id="status-note">Sedia dimulakan — tekan MULAI untuk masuk terus ke peta.</div>
     </div>
   </div>
 
   <div class="bottom-bar">
-    <div id="tip-text">Cuaca bertukar automatik (Matahari, Malam, Hujan, Salji) — tekan MULAI untuk terus bermain.</div>
+    <div id="tip-text">Cuaca bertukar automatik (Matahari, Malam, Hujan, Salji) — butang MULAI aktif serta-merta.</div>
     <div class="bar-track"><div class="bar-fill"></div></div>
   </div>
 </div>
@@ -116,9 +124,9 @@
   <div id="joy-zone"><div id="joy-knob"></div></div>
 
   <div id="hud-actions">
-    <button class="act-btn" type="button" onclick="toggleWeatherAuto()">AUTO CUACA</button>
-    <button class="act-btn" type="button" onclick="cycleVehicle()">GARAJ KERETA</button>
-    <button class="act-btn" type="button" onclick="fireAction()">SERANG / ROKET</button>
+    <button class="act-btn" type="button" onclick="window.tukarAutoCuaca()">AUTO CUACA</button>
+    <button class="act-btn" type="button" onclick="window.tukarKenderaan()">GARAJ / HELI</button>
+    <button class="act-btn" type="button" onclick="window.serang()">SERANG / ROKET</button>
   </div>
 
   <canvas id="world-canvas"></canvas>
@@ -126,222 +134,266 @@
 
 <script>
 (function () {
-  var started = false;
-  var weathers = ["Matahari", "Malam", "Hujan", "Salji"];
-  var weatherIdx = 0;
-  var autoWeather = true;
-  var countdown = 25;
+  var sudahMula = false;
+  var cuacaList = ["Matahari", "Malam", "Hujan", "Salji"];
+  var idxCuaca = 0;
+  var autoCuaca = true;
+  var kiraanSaat = 25;
+  var akumSaat = 0;
 
-  var vehicles = [
-    { name: "Kereta Basic", speed: 150, color: "#4fc3f7" },
-    { name: "Kereta Sport", speed: 240, color: "#ff5252" },
-    { name: "SUV Off-Road", speed: 185, color: "#8bc34a" },
-    { name: "Trak Pikap", speed: 170, color: "#ffb74d" },
-    { name: "Kereta Taktikal", speed: 210, color: "#90a4ae" },
-    { name: "Helikopter Apache", speed: 270, color: "#78909c" }
+  var kenderaanList = [
+    { nama: "Kereta Basic", laju: 155, warna: "#4fc3f7" },
+    { nama: "Kereta Sport", laju: 245, warna: "#ff5252" },
+    { nama: "SUV Off-Road", laju: 190, warna: "#8bc34a" },
+    { nama: "Trak Pikap", laju: 175, warna: "#ffb74d" },
+    { nama: "Kereta Taktikal", laju: 215, warna: "#90a4ae" },
+    { nama: "Helikopter Apache", laju: 280, warna: "#b0bec5" }
   ];
-  var vIndex = -1;
+  var idxKenderaan = -1;
 
-  var player = { x: 0, y: 0, vx: 0, vy: 0, score: 0, wave: 1 };
-  var zombies = [];
+  var pemain = { x: 0, y: 0, vx: 0, vy: 0, skor: 0, gelombang: 1 };
+  var zombi = [];
+  var animId = null;
+  var masaLalu = 0;
 
-  function spawnZombies(count) {
-    for (var i = 0; i < count; i++) {
-      var ang = Math.random() * Math.PI * 2;
-      var dist = 120 + Math.random() * 260;
-      zombies.push({
-        x: player.x + Math.cos(ang) * dist,
-        y: player.y + Math.sin(ang) * dist
+  function binaZombi(jumlah) {
+    for (var i = 0; i < jumlah; i++) {
+      var sudut = Math.random() * Math.PI * 2;
+      var jarak = 130 + Math.random() * 260;
+      zombi.push({
+        x: pemain.x + Math.cos(sudut) * jarak,
+        y: pemain.y + Math.sin(sudut) * jarak
       });
     }
   }
 
-  window.startGame = function () {
-    if (started) return;
-    started = true;
-    var ls = document.getElementById("loading-screen");
-    var gs = document.getElementById("game-stage");
-    if (ls) ls.style.display = "none";
-    if (gs) gs.style.display = "block";
-    spawnZombies(18);
-    resizeCanvas();
-    requestAnimationFrame(loop);
+  function kemasKiniCuacaUI() {
+    var nama = cuacaList[idxCuaca];
+    var hudW = document.getElementById("hud-weather");
+    var badge = document.getElementById("weather-badge");
+    if (hudW) hudW.textContent = nama;
+    if (badge) badge.textContent = "CUACA: " + (autoCuaca ? "AUTO • " : "") + nama.toUpperCase();
+  }
+
+  function larasKanvas() {
+    var kanvas = document.getElementById("world-canvas");
+    if (!kanvas) return;
+    kanvas.width = window.innerWidth || 360;
+    kanvas.height = window.innerHeight || 640;
+  }
+
+  window.mulaiPermainan = function () {
+    if (sudahMula) return;
+    sudahMula = true;
+
+    try {
+      var skrinLoading = document.getElementById("loading-screen");
+      var pentas = document.getElementById("game-stage");
+      if (skrinLoading) {
+        skrinLoading.style.display = "none";
+        skrinLoading.style.pointerEvents = "none";
+      }
+      if (pentas) {
+        pentas.style.display = "block";
+      }
+      zombi = [];
+      binaZombi(18);
+      larasKanvas();
+      kemasKiniCuacaUI();
+      masaLalu = performance.now ? performance.now() : Date.now();
+      if (!animId) {
+        animId = requestAnimationFrame(gelungPermainan);
+      }
+    } catch (err) {
+      var nota = document.getElementById("status-note");
+      if (nota) nota.textContent = "Ralat mula: " + err.message;
+    }
   };
 
-  var mulaiBtn = document.getElementById("btn-mulai");
-  if (mulaiBtn) {
-    ["pointerdown", "click", "touchend"].forEach(function (ev) {
-      mulaiBtn.addEventListener(ev, function (e) {
-        e.preventDefault();
-        window.startGame();
+  window.tukarAutoCuaca = function () {
+    autoCuaca = !autoCuaca;
+    if (!autoCuaca) {
+      idxCuaca = (idxCuaca + 1) % cuacaList.length;
+    }
+    kemasKiniCuacaUI();
+  };
+
+  window.tukarKenderaan = function () {
+    idxKenderaan = (idxKenderaan + 1) % kenderaanList.length;
+    var hudK = document.getElementById("hud-vehicle");
+    if (hudK) hudK.textContent = kenderaanList[idxKenderaan].nama;
+  };
+
+  window.serang = function () {
+    var kena = 0;
+    var radius = (idxKenderaan === kenderaanList.length - 1) ? 210 : 140;
+    zombi = zombi.filter(function (z) {
+      var d = Math.hypot(z.x - pemain.x, z.y - pemain.y);
+      if (d < radius) {
+        kena++;
+        return false;
+      }
+      return true;
+    });
+    pemain.skor += kena * 50;
+    if (zombi.length < 8) {
+      pemain.gelombang += 1;
+      binaZombi(14 + pemain.gelombang * 3);
+    }
+    var hudS = document.getElementById("hud-score");
+    var hudG = document.getElementById("wave-num");
+    if (hudS) hudS.textContent = pemain.skor;
+    if (hudG) hudG.textContent = pemain.gelombang;
+  };
+
+  var butangMulai = document.getElementById("btn-mulai");
+  if (butangMulai) {
+    ["pointerdown", "click", "touchend"].forEach(function (jenis) {
+      butangMulai.addEventListener(jenis, function (e) {
+        if (e && typeof e.preventDefault === "function") e.preventDefault();
+        window.mulaiPermainan();
       }, { passive: false });
     });
   }
 
-  window.toggleWeatherAuto = function () {
-    autoWeather = !autoWeather;
-    if (!autoWeather) {
-      weatherIdx = (weatherIdx + 1) % weathers.length;
+  document.addEventListener("keydown", function (e) {
+    if (!sudahMula && (e.key === "Enter" || e.key === " ")) {
+      window.mulaiPermainan();
     }
-    updateWeatherUI();
-  };
-
-  window.cycleVehicle = function () {
-    vIndex = (vIndex + 1) % vehicles.length;
-    document.getElementById("hud-vehicle").textContent = vehicles[vIndex].name;
-  };
-
-  window.fireAction = function () {
-    var hit = 0;
-    zombies = zombies.filter(function (z) {
-      var d = Math.hypot(z.x - player.x, z.y - player.y);
-      if (d < 140) { hit++; return false; }
-      return true;
-    });
-    player.score += hit * 50;
-    if (zombies.length < 8) {
-      player.wave += 1;
-      spawnZombies(14 + player.wave * 3);
-    }
-    document.getElementById("hud-score").textContent = player.score;
-    document.getElementById("wave-num").textContent = player.wave;
-  };
-
-  function updateWeatherUI() {
-    var wName = weathers[weatherIdx];
-    document.getElementById("hud-weather").textContent = wName;
-    document.getElementById("weather-badge").textContent = "CUACA: " + (autoWeather ? "AUTO • " : "") + wName.toUpperCase();
-  }
+  });
 
   // Joystick sentuhan
   var joyZone = document.getElementById("joy-zone");
   var joyKnob = document.getElementById("joy-knob");
-  var joyActive = false;
+  var joyAktif = false;
 
-  function handleJoyMove(clientX, clientY) {
+  function gerakkanJoy(cx, cy) {
+    if (!joyZone || !joyKnob) return;
     var rect = joyZone.getBoundingClientRect();
-    var cx = rect.left + rect.width / 2;
-    var cy = rect.top + rect.height / 2;
-    var dx = clientX - cx;
-    var dy = clientY - cy;
+    var tx = rect.left + rect.width / 2;
+    var ty = rect.top + rect.height / 2;
+    var dx = cx - tx;
+    var dy = cy - ty;
     var maxR = 36;
-    var dist = Math.hypot(dx, dy);
-    if (dist > maxR) {
-      dx = (dx / dist) * maxR;
-      dy = (dy / dist) * maxR;
+    var jarak = Math.hypot(dx, dy);
+    if (jarak > maxR) {
+      dx = (dx / jarak) * maxR;
+      dy = (dy / jarak) * maxR;
     }
     joyKnob.style.transform = "translate(" + dx + "px, " + dy + "px)";
-    var spd = vIndex >= 0 ? vehicles[vIndex].speed : 120;
-    player.vx = (dx / maxR) * spd;
-    player.vy = (dy / maxR) * spd;
+    var laju = idxKenderaan >= 0 ? kenderaanList[idxKenderaan].laju : 125;
+    pemain.vx = (dx / maxR) * laju;
+    pemain.vy = (dy / maxR) * laju;
   }
 
   function resetJoy() {
-    joyActive = false;
-    joyKnob.style.transform = "translate(0px, 0px)";
-    player.vx = 0;
-    player.vy = 0;
+    joyAktif = false;
+    if (joyKnob) joyKnob.style.transform = "translate(0px, 0px)";
+    pemain.vx = 0;
+    pemain.vy = 0;
   }
 
   if (joyZone) {
     joyZone.addEventListener("pointerdown", function (e) {
-      joyActive = true;
-      handleJoyMove(e.clientX, e.clientY);
+      joyAktif = true;
+      gerakkanJoy(e.clientX, e.clientY);
     });
     window.addEventListener("pointermove", function (e) {
-      if (joyActive) handleJoyMove(e.clientX, e.clientY);
+      if (joyAktif) gerakkanJoy(e.clientX, e.clientY);
     });
     window.addEventListener("pointerup", resetJoy);
     window.addEventListener("pointercancel", resetJoy);
   }
 
-  var canvas = document.getElementById("world-canvas");
-  var ctx = canvas.getContext("2d");
-  var radar = document.getElementById("radar");
-  var rctx = radar.getContext("2d");
+  window.addEventListener("resize", larasKanvas);
 
-  function resizeCanvas() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-  }
-  window.addEventListener("resize", resizeCanvas);
+  function gelungPermainan(kini) {
+    if (!sudahMula) return;
+    var sekarang = kini || (performance.now ? performance.now() : Date.now());
+    var dt = Math.min(0.05, Math.max(0.001, (sekarang - masaLalu) / 1000));
+    masaLalu = sekarang;
 
-  var lastTime = performance.now();
-  var timerAcc = 0;
-
-  function loop(now) {
-    if (!started) return;
-    var dt = Math.min(0.05, (now - lastTime) / 1000);
-    lastTime = now;
-
-    if (autoWeather) {
-      timerAcc += dt;
-      if (timerAcc >= 1) {
-        timerAcc -= 1;
-        countdown -= 1;
-        if (countdown <= 0) {
-          countdown = 25;
-          weatherIdx = (weatherIdx + 1) % weathers.length;
+    if (autoCuaca) {
+      akumSaat += dt;
+      if (akumSaat >= 1) {
+        akumSaat -= 1;
+        kiraanSaat -= 1;
+        if (kiraanSaat <= 0) {
+          kiraanSaat = 25;
+          idxCuaca = (idxCuaca + 1) % cuacaList.length;
         }
-        document.getElementById("auto-timer").textContent = countdown + "s";
-        updateWeatherUI();
+        var timerEl = document.getElementById("auto-timer");
+        if (timerEl) timerEl.textContent = kiraanSaat + "s";
+        kemasKiniCuacaUI();
       }
     }
 
-    player.x += player.vx * dt;
-    player.y += player.vy * dt;
+    pemain.x += pemain.vx * dt;
+    pemain.y += pemain.vy * dt;
 
-    for (var i = 0; i < zombies.length; i++) {
-      var z = zombies[i];
-      var ang = Math.atan2(player.y - z.y, player.x - z.x);
-      z.x += Math.cos(ang) * 42 * dt;
-      z.y += Math.sin(ang) * 42 * dt;
+    for (var i = 0; i < zombi.length; i++) {
+      var z = zombi[i];
+      var sudut = Math.atan2(pemain.y - z.y, pemain.x - z.x);
+      z.x += Math.cos(sudut) * 44 * dt;
+      z.y += Math.sin(sudut) * 44 * dt;
     }
 
-    var wName = weathers[weatherIdx];
-    ctx.fillStyle = wName === "Malam" ? "#0d1624" : wName === "Hujan" ? "#263238" : wName === "Salji" ? "#455a64" : "#2e5a36";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    var kanvas = document.getElementById("world-canvas");
+    var radar = document.getElementById("radar");
+    if (kanvas && kanvas.getContext) {
+      var ctx = kanvas.getContext("2d");
+      var namaCuaca = cuacaList[idxCuaca];
+      ctx.fillStyle =
+        namaCuaca === "Malam" ? "#0b1422" :
+        namaCuaca === "Hujan" ? "#263238" :
+        namaCuaca === "Salji" ? "#455a64" : "#2d5a35";
+      ctx.fillRect(0, 0, kanvas.width, kanvas.height);
 
-    // Jalan raya & peta
-    var ox = canvas.width / 2 - player.x;
-    var oy = canvas.height / 2 - player.y;
+      var ox = kanvas.width / 2 - pemain.x;
+      var oy = kanvas.height / 2 - pemain.y;
 
-    ctx.fillStyle = "#37474f";
-    ctx.fillRect(ox - 600, oy - 36, 1200, 72);
-    ctx.fillRect(ox - 36, oy - 600, 72, 1200);
+      // Jalan utama bersilang
+      ctx.fillStyle = "#37474f";
+      ctx.fillRect(ox - 700, oy - 38, 1400, 76);
+      ctx.fillRect(ox - 38, oy - 700, 76, 1400);
 
-    // Zombi
-    ctx.fillStyle = "#66bb6a";
-    for (var j = 0; j < zombies.length; j++) {
+      // Zombi
+      ctx.fillStyle = "#66bb6a";
+      for (var j = 0; j < zombi.length; j++) {
+        ctx.beginPath();
+        ctx.arc(ox + zombi[j].x, oy + zombi[j].y, 10, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Pemain / Kenderaan
+      ctx.fillStyle = idxKenderaan >= 0 ? kenderaanList[idxKenderaan].warna : "#ffeb3b";
       ctx.beginPath();
-      ctx.arc(ox + zombies[j].x, oy + zombies[j].y, 10, 0, Math.PI * 2);
+      ctx.arc(kanvas.width / 2, kanvas.height / 2, 14, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    // Pemain / Kenderaan
-    ctx.fillStyle = vIndex >= 0 ? vehicles[vIndex].color : "#ffeb3b";
-    ctx.beginPath();
-    ctx.arc(canvas.width / 2, canvas.height / 2, 14, 0, Math.PI * 2);
-    ctx.fill();
+    if (radar && radar.getContext) {
+      var rctx = radar.getContext("2d");
+      rctx.clearRect(0, 0, 132, 132);
+      rctx.fillStyle = "rgba(14, 28, 22, 0.92)";
+      rctx.fillRect(0, 0, 132, 132);
 
-    // Radar mini
-    rctx.clearRect(0, 0, 132, 132);
-    rctx.fillStyle = "rgba(14, 28, 22, 0.9)";
-    rctx.fillRect(0, 0, 132, 132);
-    rctx.fillStyle = "#ffeb3b";
-    rctx.beginPath();
-    rctx.arc(66, 66, 4, 0, Math.PI * 2);
-    rctx.fill();
-    rctx.fillStyle = "#ff5252";
-    for (var k = 0; k < zombies.length; k++) {
-      var rx = 66 + (zombies[k].x - player.x) * 0.14;
-      var ry = 66 + (zombies[k].y - player.y) * 0.14;
-      if (rx > 4 && rx < 128 && ry > 4 && ry < 128) {
-        rctx.fillRect(rx - 2, ry - 2, 4, 4);
+      rctx.fillStyle = "#ffeb3b";
+      rctx.beginPath();
+      rctx.arc(66, 66, 4, 0, Math.PI * 2);
+      rctx.fill();
+
+      rctx.fillStyle = "#ff5252";
+      for (var k = 0; k < zombi.length; k++) {
+        var rx = 66 + (zombi[k].x - pemain.x) * 0.14;
+        var ry = 66 + (zombi[k].y - pemain.y) * 0.14;
+        if (rx > 4 && rx < 128 && ry > 4 && ry < 128) {
+          rctx.fillRect(rx - 2, ry - 2, 4, 4);
+        }
       }
     }
 
-    requestAnimationFrame(loop);
+    animId = requestAnimationFrame(gelungPermainan);
   }
 })();
 </script>
