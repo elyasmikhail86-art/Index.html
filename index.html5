@@ -1,331 +1,71 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ms">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>THE ZOMBIE — Zombi 5D</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Zombie 5D: Survival</title>
 <style>
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    user-select: none;
-    -webkit-user-select: none;
-  }
-  html, body {
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    background: #101820;
-    font-family: Arial, Helvetica, sans-serif;
-    color: #ffffff;
-  }
-  #game-stage {
-    position: relative;
-    width: 100%;
-    height: 100%;
-  }
-  #world-canvas {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
-  #hud-top {
-    position: fixed;
-    top: 14px;
-    left: 14px;
-    z-index: 20;
-    background: rgba(10, 15, 22, 0.84);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 12px;
-    padding: 10px 14px;
-    font-size: 13px;
-    line-height: 1.5;
-  }
-  #radar {
-    position: fixed;
-    top: 14px;
-    right: 14px;
-    width: 132px;
-    height: 132px;
-    border-radius: 50%;
-    background: rgba(12, 24, 20, 0.9);
-    border: 2px solid #38ef7d;
-    z-index: 20;
-  }
-  #joy-zone {
-    position: fixed;
-    bottom: 22px;
-    left: 22px;
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.12);
-    border: 2px solid rgba(255, 255, 255, 0.28);
-    z-index: 20;
-    touch-action: none;
-  }
-  #joy-knob {
-    position: absolute;
-    top: 36px;
-    left: 36px;
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background: rgba(56, 239, 125, 0.9);
-    border: 2px solid #ffffff;
-  }
-  #hud-actions {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    z-index: 20;
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    max-width: 260px;
-    justify-content: flex-end;
-  }
-  .act-btn {
-    padding: 12px 15px;
-    border-radius: 12px;
-    border: 2px solid rgba(255, 255, 255, 0.3);
-    background: rgba(22, 31, 42, 0.92);
-    color: #ffffff;
-    font-weight: 800;
-    font-size: 12px;
-    cursor: pointer;
-    touch-action: manipulation;
-  }
-  .act-btn:active {
-    transform: scale(0.97);
-  }
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080d0b;color:#fff;font-family:system-ui,Arial;touch-action:none}
+canvas{display:block;width:100vw;height:100vh;background:#101914}
+#hud{position:fixed;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;text-shadow:0 2px 5px #000;font-weight:800}
+.pill{background:#101b17cc;border:1px solid #597064;border-radius:12px;padding:8px 12px}
+#controls{position:fixed;bottom:18px;left:0;right:0;display:flex;justify-content:space-between;align-items:end;padding:0 20px}
+.pad{display:grid;grid-template-columns:54px 54px 54px;grid-template-rows:54px 54px 54px;gap:5px}
+.ctrl{border:1px solid #b5c7bd88;background:#1d342bcc;color:white;border-radius:14px;font-size:22px;font-weight:900;touch-action:none}
+#up{grid-column:2}#left{grid-column:1;grid-row:2}#down{grid-column:2;grid-row:2}#right{grid-column:3;grid-row:2}
+#shoot{width:88px;height:88px;border-radius:50%;background:#8b2525dd;font-size:16px}
+#overlay{position:fixed;inset:0;background:#020806eF;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}
+.panel{max-width:420px;background:#13211b;border:1px solid #688073;border-radius:22px;padding:26px;box-shadow:0 15px 60px #000}
+h1{margin:0 0 8px;color:#a9e4b9;font-size:30px}p{line-height:1.5;color:#d5e1d9}
+.start{background:#b2e9c1;color:#102016;border:0;border-radius:14px;padding:14px 26px;font-weight:900;font-size:18px}
+.small{font-size:12px;color:#aebeb4}
 </style>
 </head>
 <body>
-
-<div id="game-stage">
-  <div id="hud-top">
-    <div><strong>THE ZOMBIE</strong> • Gelombang <span id="wave-num">1</span></div>
-    <div>Cuaca: <span id="hud-weather">Matahari</span> (<span id="auto-timer">25s</span>)</div>
-    <div>Kenderaan: <span id="hud-vehicle">Berjalan Kaki</span> • Skor: <span id="hud-score">0</span></div>
-  </div>
-
-  <canvas id="radar" width="132" height="132"></canvas>
-
-  <div id="joy-zone"><div id="joy-knob"></div></div>
-
-  <div id="hud-actions">
-    <button class="act-btn" type="button" onclick="tukarAutoCuaca()">AUTO CUACA</button>
-    <button class="act-btn" type="button" onclick="tukarKenderaan()">GARAJ / HELI</button>
-    <button class="act-btn" type="button" onclick="serang()">SERANG / ROKET</button>
-  </div>
-
-  <canvas id="world-canvas"></canvas>
+<canvas id="game"></canvas>
+<div id="hud"><div class="pill">🧟 ZOMBIE 5D</div><div class="pill" id="stats">❤️ 3　|　⭐ 0</div></div>
+<div id="controls">
+ <div class="pad">
+  <button class="ctrl" id="up">▲</button><button class="ctrl" id="left">◀</button><button class="ctrl" id="down">▼</button><button class="ctrl" id="right">▶</button>
+ </div>
+ <button class="ctrl" id="shoot">TEMBAK</button>
 </div>
-
+<div id="overlay"><div class="panel"><h1>🧟 ZOMBIE 5D</h1><p><b>SURVIVAL</b><br>Selamatkan diri daripada serangan zombie!<br>Gerakkan pemain dengan butang arah dan tekan TEMBAK untuk melawan.</p><button class="start" id="start">MULA MAIN</button><p class="small">Game mini untuk telefon • Cuba bertahan selama mungkin</p></div></div>
 <script>
-(function () {
-  var cuacaList = ["Matahari", "Malam", "Hujan", "Salji"];
-  var idxCuaca = 0;
-  var autoCuaca = true;
-  var kiraanSaat = 25;
-  var akumSaat = 0;
-
-  var kenderaanList = [
-    { nama: "Kereta Basic", laju: 155, warna: "#4fc3f7" },
-    { nama: "Kereta Sport", laju: 245, warna: "#ff5252" },
-    { nama: "SUV Off-Road", laju: 190, warna: "#8bc34a" },
-    { nama: "Trak Pikap", laju: 175, warna: "#ffb74d" },
-    { nama: "Kereta Taktikal", laju: 215, warna: "#90a4ae" },
-    { nama: "Helikopter Apache", laju: 280, warna: "#cfd8dc" }
-  ];
-  var idxKenderaan = -1;
-
-  var pemain = { x: 0, y: 0, vx: 0, vy: 0, skor: 0, gelombang: 1 };
-  var zombi = [];
-  var masaLalu = performance.now ? performance.now() : Date.now();
-
-  var kanvas = document.getElementById("world-canvas");
-  var ctx = kanvas.getContext("2d");
-  var radar = document.getElementById("radar");
-  var rctx = radar.getContext("2d");
-
-  function larasKanvas() {
-    kanvas.width = window.innerWidth || 360;
-    kanvas.height = window.innerHeight || 640;
-  }
-
-  function binaZombi(jumlah) {
-    for (var i = 0; i < jumlah; i++) {
-      var sudut = Math.random() * Math.PI * 2;
-      var jarak = 130 + Math.random() * 260;
-      zombi.push({
-        x: pemain.x + Math.cos(sudut) * jarak,
-        y: pemain.y + Math.sin(sudut) * jarak
-      });
-    }
-  }
-
-  function kemasKiniCuacaUI() {
-    document.getElementById("hud-weather").textContent =
-      cuacaList[idxCuaca] + (autoCuaca ? " (Auto)" : " (Manual)");
-  }
-
-  window.tukarAutoCuaca = function () {
-    autoCuaca = !autoCuaca;
-    if (!autoCuaca) {
-      idxCuaca = (idxCuaca + 1) % cuacaList.length;
-    }
-    kemasKiniCuacaUI();
-  };
-
-  window.tukarKenderaan = function () {
-    idxKenderaan = (idxKenderaan + 1) % kenderaanList.length;
-    document.getElementById("hud-vehicle").textContent = kenderaanList[idxKenderaan].nama;
-  };
-
-  window.serang = function () {
-    var kena = 0;
-    var radius = idxKenderaan === kenderaanList.length - 1 ? 210 : 140;
-    zombi = zombi.filter(function (z) {
-      var d = Math.hypot(z.x - pemain.x, z.y - pemain.y);
-      if (d < radius) {
-        kena++;
-        return false;
-      }
-      return true;
-    });
-    pemain.skor += kena * 50;
-    if (zombi.length < 8) {
-      pemain.gelombang += 1;
-      binaZombi(14 + pemain.gelombang * 3);
-    }
-    document.getElementById("hud-score").textContent = pemain.skor;
-    document.getElementById("wave-num").textContent = pemain.gelombang;
-  };
-
-  var joyZone = document.getElementById("joy-zone");
-  var joyKnob = document.getElementById("joy-knob");
-  var joyAktif = false;
-
-  function gerakkanJoy(cx, cy) {
-    var rect = joyZone.getBoundingClientRect();
-    var tx = rect.left + rect.width / 2;
-    var ty = rect.top + rect.height / 2;
-    var dx = cx - tx;
-    var dy = cy - ty;
-    var maxR = 36;
-    var jarak = Math.hypot(dx, dy);
-    if (jarak > maxR) {
-      dx = (dx / jarak) * maxR;
-      dy = (dy / jarak) * maxR;
-    }
-    joyKnob.style.transform = "translate(" + dx + "px, " + dy + "px)";
-    var laju = idxKenderaan >= 0 ? kenderaanList[idxKenderaan].laju : 125;
-    pemain.vx = (dx / maxR) * laju;
-    pemain.vy = (dy / maxR) * laju;
-  }
-
-  function resetJoy() {
-    joyAktif = false;
-    joyKnob.style.transform = "translate(0px, 0px)";
-    pemain.vx = 0;
-    pemain.vy = 0;
-  }
-
-  joyZone.addEventListener("pointerdown", function (e) {
-    joyAktif = true;
-    gerakkanJoy(e.clientX, e.clientY);
-  });
-  window.addEventListener("pointermove", function (e) {
-    if (joyAktif) gerakkanJoy(e.clientX, e.clientY);
-  });
-  window.addEventListener("pointerup", resetJoy);
-  window.addEventListener("pointercancel", resetJoy);
-  window.addEventListener("resize", larasKanvas);
-
-  function gelungPermainan(kini) {
-    var sekarang = kini || (performance.now ? performance.now() : Date.now());
-    var dt = Math.min(0.05, Math.max(0.001, (sekarang - masaLalu) / 1000));
-    masaLalu = sekarang;
-
-    if (autoCuaca) {
-      akumSaat += dt;
-      if (akumSaat >= 1) {
-        akumSaat -= 1;
-        kiraanSaat -= 1;
-        if (kiraanSaat <= 0) {
-          kiraanSaat = 25;
-          idxCuaca = (idxCuaca + 1) % cuacaList.length;
-        }
-        document.getElementById("auto-timer").textContent = kiraanSaat + "s";
-        kemasKiniCuacaUI();
-      }
-    }
-
-    pemain.x += pemain.vx * dt;
-    pemain.y += pemain.vy * dt;
-
-    for (var i = 0; i < zombi.length; i++) {
-      var z = zombi[i];
-      var sudut = Math.atan2(pemain.y - z.y, pemain.x - z.x);
-      z.x += Math.cos(sudut) * 44 * dt;
-      z.y += Math.sin(sudut) * 44 * dt;
-    }
-
-    var namaCuaca = cuacaList[idxCuaca];
-    ctx.fillStyle =
-      namaCuaca === "Malam" ? "#0b1422" :
-      namaCuaca === "Hujan" ? "#263238" :
-      namaCuaca === "Salji" ? "#455a64" : "#2d5a35";
-    ctx.fillRect(0, 0, kanvas.width, kanvas.height);
-
-    var ox = kanvas.width / 2 - pemain.x;
-    var oy = kanvas.height / 2 - pemain.y;
-
-    ctx.fillStyle = "#37474f";
-    ctx.fillRect(ox - 700, oy - 38, 1400, 76);
-    ctx.fillRect(ox - 38, oy - 700, 76, 1400);
-
-    ctx.fillStyle = "#66bb6a";
-    for (var j = 0; j < zombi.length; j++) {
-      ctx.beginPath();
-      ctx.arc(ox + zombi[j].x, oy + zombi[j].y, 10, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    ctx.fillStyle = idxKenderaan >= 0 ? kenderaanList[idxKenderaan].warna : "#ffeb3b";
-    ctx.beginPath();
-    ctx.arc(kanvas.width / 2, kanvas.height / 2, 14, 0, Math.PI * 2);
-    ctx.fill();
-
-    rctx.clearRect(0, 0, 132, 132);
-    rctx.fillStyle = "rgba(14, 28, 22, 0.92)";
-    rctx.fillRect(0, 0, 132, 132);
-
-    rctx.fillStyle = "#ffeb3b";
-    rctx.beginPath();
-    rctx.arc(66, 66, 4, 0, Math.PI * 2);
-    rctx.fill();
-
-    rctx.fillStyle = "#ff5252";
-    for (var k = 0; k < zombi.length; k++) {
-      var rx = 66 + (zombi[k].x - pemain.x) * 0.14;
-      var ry = 66 + (zombi[k].y - pemain.y) * 0.14;
-      if (rx > 4 && rx < 128 && ry > 4 && ry < 128) {
-        rctx.fillRect(rx - 2, ry - 2, 4, 4);
-      }
-    }
-
-    requestAnimationFrame(gelungPermainan);
-  }
-
-  larasKanvas();
-  kemasKiniCuacaUI();
-  binaZombi(18);
-  requestAnimationFrame(gelungPermainan);
-})();
+const c=document.getElementById('game'),ctx=c.getContext('2d'),stats=document.getElementById('stats'),overlay=document.getElementById('overlay');
+let W,H,player,zombies,bullets,score,lives,running=false,last=0,spawn=0,keys={},shooting=false,flash=0;
+function resize(){W=c.width=innerWidth*devicePixelRatio;H=c.height=innerHeight*devicePixelRatio;ctx.setTransform(1,0,0,1,0,0)}
+addEventListener('resize',resize);resize();
+function reset(){player={x:W/2,y:H*.72,r:16*devicePixelRatio,speed:3.5*devicePixelRatio,inv:0};zombies=[];bullets=[];score=0;lives=3;spawn=0;flash=0}
+function bind(id,key){let b=document.getElementById(id);b.addEventListener('pointerdown',e=>{e.preventDefault();keys[key]=true});['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,e=>{keys[key]=false}))}
+bind('up','up');bind('down','down');bind('left','left');bind('right','right');
+let sb=document.getElementById('shoot');sb.addEventListener('pointerdown',e=>{e.preventDefault();shooting=true});['pointerup','pointercancel','pointerleave'].forEach(ev=>sb.addEventListener(ev,()=>shooting=false));
+document.getElementById('start').onclick=()=>{reset();running=true;overlay.style.display='none';last=performance.now();requestAnimationFrame(loop)};
+function spawnZombie(){let side=Math.floor(Math.random()*4),x=side===0?0:side===1?W:Math.random()*W,y=side===2?0:side===3?H:Math.random()*H;zombies.push({x,y,r:17*devicePixelRatio,speed:(.65+Math.random()*.45+score*.008)*devicePixelRatio,hit:0})}
+function loop(t){if(!running)return;let dt=Math.min((t-last)/16.67,2);last=t;update(dt);draw();requestAnimationFrame(loop)}
+function update(dt){
+ let dx=(keys.right?1:0)-(keys.left?1:0),dy=(keys.down?1:0)-(keys.up?1:0),len=Math.hypot(dx,dy)||1;
+ player.x=Math.max(player.r,Math.min(W-player.r,player.x+dx/len*player.speed*dt));player.y=Math.max(player.r,Math.min(H-player.r,player.y+dy/len*player.speed*dt));
+ if(player.inv>0)player.inv-=dt;
+ spawn+=dt;if(spawn>Math.max(24,75-score*.5)){spawn=0;spawnZombie()}
+ if(shooting&&Math.random()<.22*dt&&zombies.length){let z=zombies.reduce((a,b)=>Math.hypot(a.x-player.x,a.y-player.y)<Math.hypot(b.x-player.x,b.y-player.y)?a:b);let a=Math.atan2(z.y-player.y,z.x-player.x);bullets.push({x:player.x,y:player.y,vx:Math.cos(a)*10*devicePixelRatio,vy:Math.sin(a)*10*devicePixelRatio,r:4*devicePixelRatio})}
+ bullets.forEach(b=>{b.x+=b.vx*dt;b.y+=b.vy*dt});bullets=bullets.filter(b=>b.x>-20&&b.x<W+20&&b.y>-20&&b.y<H+20);
+ zombies.forEach(z=>{let a=Math.atan2(player.y-z.y,player.x-z.x);z.x+=Math.cos(a)*z.speed*dt;z.y+=Math.sin(a)*z.speed*dt;
+  bullets.forEach(b=>{if(Math.hypot(z.x-b.x,z.y-b.y)<z.r+b.r){z.dead=true;b.dead=true;score++}});
+  if(Math.hypot(z.x-player.x,z.y-player.y)<z.r+player.r&&player.inv<=0){lives--;player.inv=65;z.x-=Math.cos(a)*50*devicePixelRatio;z.y-=Math.sin(a)*50*devicePixelRatio;flash=10}
+ });zombies=zombies.filter(z=>!z.dead);bullets=bullets.filter(b=>!b.dead);if(flash>0)flash-=dt;
+ stats.textContent=`❤️ ${lives}　|　⭐ ${score}`;
+ if(lives<=0){running=false;overlay.style.display='flex';overlay.querySelector('h1').textContent='GAME OVER';overlay.querySelector('p').innerHTML=`Skor kamu: <b>${score}</b><br>Cuba lagi dan bertahan lebih lama!`;document.getElementById('start').textContent='MAIN SEMULA'}
+}
+function draw(){
+ ctx.fillStyle='#101914';ctx.fillRect(0,0,W,H);
+ let s=48*devicePixelRatio;ctx.strokeStyle='#26372e';ctx.lineWidth=1;for(let x=0;x<W;x+=s){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let y=0;y<H;y+=s){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+ // scattered ruined-city blocks
+ for(let i=0;i<12;i++){let x=((i*173+80)%W),y=((i*239+120)%H);ctx.fillStyle='#1b2922';ctx.fillRect(x,y,38*devicePixelRatio,24*devicePixelRatio);ctx.fillStyle='#34483b';ctx.fillRect(x+5,y+5,8*devicePixelRatio,4*devicePixelRatio)}
+ bullets.forEach(b=>{ctx.fillStyle='#ffe58a';ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,Math.PI*2);ctx.fill()});
+ zombies.forEach(z=>{ctx.save();ctx.translate(z.x,z.y);ctx.fillStyle='#638b58';ctx.beginPath();ctx.arc(0,0,z.r,0,Math.PI*2);ctx.fill();ctx.fillStyle='#1a241c';ctx.fillRect(-9*devicePixelRatio,-5*devicePixelRatio,5*devicePixelRatio,5*devicePixelRatio);ctx.fillRect(4*devicePixelRatio,-5*devicePixelRatio,5*devicePixelRatio,5*devicePixelRatio);ctx.fillStyle='#d8e5b5';ctx.fillRect(-7*devicePixelRatio,7*devicePixelRatio,14*devicePixelRatio,3*devicePixelRatio);ctx.restore()});
+ ctx.save();ctx.translate(player.x,player.y);ctx.fillStyle=player.inv>0&&Math.floor(player.inv/5)%2?'#ffffff':'#54b7e8';ctx.beginPath();ctx.arc(0,0,player.r,0,Math.PI*2);ctx.fill();ctx.fillStyle='#e8f7ff';ctx.beginPath();ctx.arc(5*devicePixelRatio,-5*devicePixelRatio,4*devicePixelRatio,0,Math.PI*2);ctx.fill();ctx.restore();
+ if(flash>0){ctx.fillStyle='#b52a2a33';ctx.fillRect(0,0,W,H)}
+}
 </script>
-</body>
-</html>
+</body></html>
