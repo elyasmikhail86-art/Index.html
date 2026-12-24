@@ -2,214 +2,140 @@
 <html lang="ms">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#0f172a">
 <title>The Zombie</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; font-family: system-ui, -apple-system, sans-serif; }
-  html, body { width: 100%; height: 100%; overflow: hidden; background: #0f172a; color: #fff; }
-  
-  /* Loading Screen */
-  #loading-screen {
-    position: fixed; inset: 0; z-index: 9999;
-    background: linear-gradient(135deg, #090d16 0%, #1e293b 50%, #0f172a 100%);
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    transition: opacity 0.5s ease;
-  }
-  .game-logo {
-    font-size: clamp(2.5rem, 8vw, 4.5rem); font-weight: 900; letter-spacing: 3px;
-    text-transform: uppercase; color: #ef4444;
-    text-shadow: 0 4px 20px rgba(239, 68, 68, 0.6), 0 2px 0 #7f1d1d;
-    margin-bottom: 10px;
-  }
-  .game-sub { font-size: 14px; color: #94a3b8; margin-bottom: 30px; letter-spacing: 1px; }
-  .loader-bar { width: 260px; height: 10px; background: #334155; border-radius: 99px; overflow: hidden; border: 1px solid #475569; }
-  .loader-fill { width: 0%; height: 100%; background: #22c55e; transition: width 0.2s; }
-
-  /* Canvas */
-  #gameCanvas { display: block; width: 100%; height: 100%; background: #1e3a29; }
-
-  /* HUD Top Left */
-  .top-left { position: fixed; top: 12px; left: 12px; display: flex; gap: 8px; z-index: 100; align-items: center; }
-  .hud-btn {
-    width: 40px; height: 40px; border-radius: 10px; background: rgba(15, 23, 42, 0.85);
-    border: 1px solid rgba(255,255,255,0.2); color: #fff; font-size: 18px; font-weight: bold;
-    display: flex; align-items: center; justify-content: center; cursor: pointer;
-  }
-  .hud-btn:active { transform: scale(0.95); }
-  .stats-box {
-    background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(255,255,255,0.15);
-    padding: 6px 12px; border-radius: 10px; font-size: 12px; display: flex; gap: 12px; align-items: center;
-  }
-  .hp-text { color: #4ade80; font-weight: bold; }
-  .cash-text { color: #facc15; font-weight: bold; }
-  .weapon-text { color: #38bdf8; font-weight: bold; }
-
-  /* HUD Top Right */
-  .top-right { position: fixed; top: 12px; right: 12px; display: flex; gap: 8px; z-index: 100; }
-  .pill-btn {
-    padding: 8px 14px; border-radius: 20px; background: rgba(15, 23, 42, 0.85);
-    border: 1px solid rgba(255,255,255,0.2); color: #fff; font-size: 12px; font-weight: 600; cursor: pointer;
-  }
-  .pill-btn.active { background: #16a34a; border-color: #4ade80; }
-
-  /* Action Prompt */
-  #action-prompt {
-    position: fixed; bottom: 130px; left: 50%; transform: translateX(-50%);
-    background: rgba(0, 0, 0, 0.85); border: 1px solid #facc15; color: #facc15;
-    padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: bold;
-    display: none; z-index: 100; cursor: pointer;
-  }
-
-  /* Controls Bottom */
-  .joystick-area {
-    position: fixed; bottom: 20px; left: 20px; width: 110px; height: 110px;
-    border-radius: 50%; background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.25);
-    z-index: 100; touch-action: none;
-  }
-  .joystick-knob {
-    position: absolute; top: 35px; left: 35px; width: 40px; height: 40px;
-    border-radius: 50%; background: rgba(255,255,255,0.7); pointer-events: none;
-  }
-  .action-buttons {
-    position: fixed; bottom: 20px; right: 20px; display: flex; gap: 12px; align-items: flex-end; z-index: 100;
-  }
-  .round-btn {
-    width: 58px; height: 58px; border-radius: 50%; background: rgba(15, 23, 42, 0.85);
-    border: 2px solid rgba(255,255,255,0.3); color: #fff; font-size: 11px; font-weight: bold;
-    display: flex; align-items: center; justify-content: center; cursor: pointer; text-align: center;
-  }
-  .round-btn:active, .round-btn.active { background: #ef4444; border-color: #fca5a5; transform: scale(0.94); }
-  .shoot-btn { width: 68px; height: 68px; background: rgba(220, 38, 38, 0.85); border-color: #fca5a5; font-size: 13px; }
-
-  /* Modals */
-  .modal {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 500;
-    display: none; align-items: center; justify-content: center; padding: 16px;
-  }
-  .modal-box {
-    background: #1e293b; border: 1px solid #475569; border-radius: 14px;
-    width: 100%; max-width: 520px; max-height: 85vh; display: flex; flex-direction: column; overflow: hidden;
-  }
-  .modal-header {
-    padding: 14px 16px; background: #0f172a; display: flex; justify-content: space-between; align-items: center;
-    border-bottom: 1px solid #334155; font-weight: bold; font-size: 15px;
-  }
-  .close-btn { background: #ef4444; border: none; color: #fff; padding: 4px 10px; border-radius: 6px; cursor: pointer; font-weight: bold; }
-  .modal-body { padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; font-size: 13px; }
-  .tabs { display: flex; gap: 8px; margin-bottom: 8px; }
-  .tab-btn { flex: 1; padding: 8px; background: #334155; border: none; color: #fff; border-radius: 8px; cursor: pointer; font-weight: bold; }
-  .tab-btn.active { background: #2563eb; }
-  .shop-item {
-    display: flex; justify-content: space-between; align-items: center;
-    background: #0f172a; padding: 10px 12px; border-radius: 8px; border: 1px solid #334155;
-  }
-  .buy-btn { background: #16a34a; border: none; color: #fff; padding: 6px 12px; border-radius: 6px; font-weight: bold; cursor: pointer; }
-  .buy-btn:disabled { background: #475569; cursor: not-allowed; }
-  .setting-row { display: flex; justify-content: space-between; align-items: center; background: #0f172a; padding: 10px; border-radius: 8px; }
-  select, input[type="range"] { background: #334155; color: #fff; border: 1px solid #475569; padding: 4px 8px; border-radius: 6px; }
-  .pwa-box { background: #172554; border: 1px solid #3b82f6; padding: 12px; border-radius: 8px; line-height: 1.5; }
+*{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none;font-family:sans-serif}
+html,body{width:100%;height:100%;overflow:hidden;background:#0f172a;color:#fff}
+#load{position:fixed;inset:0;z-index:999;background:#090d16;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.logo{font-size:42px;font-weight:900;color:#ef4444;text-shadow:0 4px 15px rgba(239,68,68,.6);margin-bottom:8px}
+.bar{width:240px;height:10px;background:#334155;border-radius:10px;overflow:hidden;margin-top:15px}
+.fill{width:0%;height:100%;background:#22c55e;transition:width .15s}
+canvas{display:block;width:100%;height:100%;background:#1e3a29}
+.tl{position:fixed;top:10px;left:10px;display:flex;gap:6px;z-index:50;align-items:center}
+.btn{width:38px;height:38px;border-radius:8px;background:rgba(15,23,42,.85);border:1px solid #475569;color:#fff;font-size:16px;font-weight:bold;display:flex;align-items:center;justify-content:center}
+.stat{background:rgba(15,23,42,.85);border:1px solid #334155;padding:6px 10px;border-radius:8px;font-size:12px;display:flex;gap:10px}
+.tr{position:fixed;top:10px;right:10px;display:flex;gap:6px;z-index:50}
+.pill{padding:7px 12px;border-radius:16px;background:rgba(15,23,42,.85);border:1px solid #475569;color:#fff;font-size:11px;font-weight:bold}
+.pill.on{background:#16a34a;border-color:#4ade80}
+#prompt{position:fixed;bottom:125px;left:50%;transform:translateX(-50%);background:#000;border:1px solid #facc15;color:#facc15;padding:7px 14px;border-radius:16px;font-size:12px;font-weight:bold;display:none;z-index:50}
+.joy{position:fixed;bottom:18px;left:18px;width:105px;height:105px;border-radius:50%;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.25);z-index:50;touch-action:none}
+.knob{position:absolute;top:32px;left:32px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.7);pointer-events:none}
+.acts{position:fixed;bottom:18px;right:18px;display:flex;gap:10px;align-items:flex-end;z-index:50}
+.rbtn{width:54px;height:54px;border-radius:50%;background:rgba(15,23,42,.85);border:2px solid rgba(255,255,255,.3);color:#fff;font-size:10px;font-weight:bold;display:flex;align-items:center;justify-content:center}
+.rbtn.on{background:#ef4444;border-color:#fca5a5}
+.sbtn{width:64px;height:64px;background:rgba(220,38,38,.85);border-color:#fca5a5;font-size:12px}
+.mod{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:200;display:none;align-items:center;justify-content:center;padding:12px}
+.mbox{background:#1e293b;border:1px solid #475569;border-radius:12px;width:100%;max-width:480px;max-height:85vh;display:flex;flex-direction:column;overflow:hidden}
+.mhead{padding:12px;background:#0f172a;display:flex;justify-content:space-between;align-items:center;font-weight:bold;font-size:14px}
+.mbody{padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;font-size:12px}
+.item{display:flex;justify-content:space-between;align-items:center;background:#0f172a;padding:8px 10px;border-radius:8px}
+.bbtn{background:#16a34a;border:none;color:#fff;padding:6px 10px;border-radius:6px;font-weight:bold}
+.bbtn:disabled{background:#475569}
 </style>
 </head>
 <body>
-
-<!-- Loading Screen -->
-<div id="loading-screen">
-  <div class="game-logo">THE ZOMBIE</div>
-  <div class="game-sub">MEMUATKAN PETA & SENJATA...</div>
-  <div class="loader-bar"><div class="loader-fill" id="loader-fill"></div></div>
+<div id="load">
+  <div class="logo">THE ZOMBIE</div>
+  <div style="font-size:12px;color:#94a3b8">MEMUATKAN PERMAINAN...</div>
+  <div class="bar"><div class="fill" id="fill"></div></div>
 </div>
-
-<canvas id="gameCanvas"></canvas>
-
-<!-- Top Left HUD -->
-<div class="top-left">
-  <div class="hud-btn" onclick="openModal('shopModal')" title="Kedai">🛒</div>
-  <div class="hud-btn" onclick="openModal('menuModal')" title="Menu">=</div>
-  <div class="stats-box">
-    <span class="hp-text">❤️ <span id="hpVal">100</span></span>
-    <span class="cash-text">💵 $<span id="cashVal">1500</span></span>
-    <span class="weapon-text">🔫 <span id="wpnVal">Norinco</span></span>
+<canvas id="c"></canvas>
+<div class="tl">
+  <div class="btn" onclick="openM('shop')">🛒</div>
+  <div class="btn" onclick="openM('menu')">=</div>
+  <div class="stat">
+    <span style="color:#4ade80">❤️<b id="hp">100</b></span>
+    <span style="color:#facc15">💵$<b id="cash">1500</b></span>
+    <span style="color:#38bdf8">🔫<b id="wpn">Norinco</b></span>
   </div>
 </div>
-
-<!-- Top Right HUD -->
-<div class="top-right">
-  <button class="pill-btn active" id="autoShootBtn" onclick="toggleAutoShoot()">Auto Shoot: ON</button>
-  <button class="pill-btn" onclick="toggleFullScreen()">⛶ Full</button>
+<div class="tr">
+  <button class="pill on" id="asBtn" onclick="togAS()">Auto Shoot: ON</button>
+  <button class="pill" onclick="togFS()">⛶ Full</button>
 </div>
-
-<!-- Interaction Prompt -->
-<div id="action-prompt" onclick="interactAction()">Tekan untuk Interaksi</div>
-
-<!-- Controls -->
-<div class="joystick-area" id="joystick">
-  <div class="joystick-knob" id="knob"></div>
+<div id="prompt" onclick="doInteract()">Tekan</div>
+<div class="joy" id="joy"><div class="knob" id="knob"></div></div>
+<div class="acts">
+  <div class="rbtn" id="runB" ontouchstart="setRun(1)" ontouchend="setRun(0)" onmousedown="setRun(1)" onmouseup="setRun(0)">LARI</div>
+  <div class="rbtn" onclick="doJump()">LOMPAT</div>
+  <div class="rbtn sbtn" onclick="shoot()">TEMBAK</div>
 </div>
-
-<div class="action-buttons">
-  <div class="round-btn" id="runBtn" ontouchstart="setRun(true)" ontouchend="setRun(false)" onmousedown="setRun(true)" onmouseup="setRun(false)">LARI</div>
-  <div class="round-btn" id="jumpBtn" onclick="doJump()">LOMPAT</div>
-  <div class="round-btn shoot-btn" onclick="manualShoot()">TEMBAK</div>
-</div>
-
-<!-- Menu & Settings Modal -->
-<div class="modal" id="menuModal">
-  <div class="modal-box">
-    <div class="modal-header">
-      <span>MENU & TETAPAN (THE ZOMBIE)</span>
-      <button class="close-btn" onclick="closeModal('menuModal')">X</button>
-    </div>
-    <div class="modal-body">
-      <div class="setting-row">
-        <span>Kualiti Grafik</span>
-        <select id="gfxSelect" onchange="changeGfx()">
-          <option value="high">Tinggi (Bayang & Pokok Penuh)</option>
-          <option value="med" selected>Sederhana</option>
-          <option value="low">Rendah (Lancar)</option>
-        </select>
-      </div>
-      <div class="setting-row">
-        <span>Saiz Butang Kawalan</span>
-        <input type="range" min="0.8" max="1.3" step="0.1" value="1" onchange="resizeControls(this.value)">
-      </div>
-      <div class="setting-row">
-        <span>Simpan Kemajuan (Save)</span>
-        <button class="buy-btn" onclick="saveGame()">Simpan Sekarang</button>
-      </div>
-      <div class="pwa-box">
-        <strong>📲 Add to Home Screen (Skrin Penuh 100%):</strong><br>
-        1. Tekan ikon <b>tiga titik (⋮)</b> di penjuru pelayar Chrome atau <b>Share</b> di Safari.<br>
-        2. Pilih <b>Add to Home screen</b> / <b>Install and create shortcut</b>.<br>
-        3. Buka ikon <b>The Zombie</b> dari skrin utama telefon anda.
+<div class="mod" id="menu">
+  <div class="mbox">
+    <div class="mhead"><span>MENU & TETAPAN</span><button class="bbtn" style="background:#ef4444" onclick="closeM('menu')">X</button></div>
+    <div class="mbody">
+      <div class="item"><span>Grafik</span><select id="gfx" onchange="st.gfx=this.value"><option value="high">Tinggi</option><option value="med" selected>Sederhana</option><option value="low">Rendah</option></select></div>
+      <div class="item"><span>Saiz Butang</span><input type="range" min="0.8" max="1.3" step="0.1" value="1" onchange="scCtrl(this.value)"></div>
+      <div class="item"><span>Simpan Data</span><button class="bbtn" onclick="saveG()">Simpan</button></div>
+      <div style="background:#172554;padding:10px;border-radius:8px;line-height:1.4">
+        <b>📲 Add to Home Screen:</b><br>Tekan ikon <b>tiga titik (⋮)</b> di Chrome > pilih <b>Add to Home screen</b> / <b>Install and create shortcut</b> untuk main 100% skrin penuh!
       </div>
     </div>
   </div>
 </div>
-
-<!-- Shop Modal -->
-<div class="modal" id="shopModal">
-  <div class="modal-box">
-    <div class="modal-header">
-      <span>KEDAI SENJATA & KERETA ($<span id="shopCash">1500</span>)</span>
-      <button class="close-btn" onclick="closeModal('shopModal')">X</button>
-    </div>
-    <div class="modal-body">
-      <div class="tabs">
-        <button class="tab-btn active" id="tabPistol" onclick="switchTab('pistol')">19 Jenama Pistol</button>
-        <button class="tab-btn" id="tabCar" onclick="switchTab('car')">Kereta (Asas - Lanun/Mewah)</button>
+<div class="mod" id="shop">
+  <div class="mbox">
+    <div class="mhead"><span>KEDAI ($<b id="scash">1500</b>)</span><button class="bbtn" style="background:#ef4444" onclick="closeM('shop')">X</button></div>
+    <div class="mbody">
+      <div style="display:flex;gap:6px">
+        <button class="bbtn" style="flex:1;background:#2563eb" onclick="renShop('p')">19 Pistol</button>
+        <button class="bbtn" style="flex:1;background:#334155" onclick="renShop('c')">Kereta (Basic - Lanun)</button>
       </div>
-      <div id="shopList"></div>
+      <div id="slist" style="display:flex;flex-direction:column;gap:6px"></div>
     </div>
   </div>
 </div>
-
 <script>
-const pistols = [
-  { name: "Norinco (China)", price: 0, dmg: 18, rate: 450 },
-  { name: "Kahr Arms (AS)", price: 400, dmg: 22, rate: 420 },
-  { name: "Taurus (Brazil)", price: 700, dmg: 25, rate: 400 },
-  { name: "Canik (Turkiye)", price: 1100, dmg: 29, rate: 370 },
-  { name: "Ruger (AS)", price: 1500, dmg: 32, rate: 350 },
+const P=[
+{n:"Norinco (China)",p:0,d:20,r:420},{n:"Kahr Arms (AS)",p:400,d:24,r:400},{n:"Taurus (Brazil)",p:700,d:28,r:380},
+{n:"Canik (Turkiye)",p:1100,d:32,r:350},{n:"Ruger (AS)",p:1500,d:36,r:330},{n:"Springfield Armory (AS)",p:2000,d:40,r:310},
+{n:"Browning (Belgium/AS)",p:2600,d:45,r:290},{n:"Steyr Arms (Austria)",p:3200,d:50,r:275},{n:"Tanfoglio (Itali)",p:3900,d:55,r:260},
+{n:"Walther (Jerman)",p:4700,d:60,r:245},{n:"CZ (Czech)",p:5600,d:66,r:230},{n:"Beretta (Itali)",p:6600,d:72,r:215},
+{n:"Smith & Wesson (AS)",p:7800,d:80,r:200},{n:"Colt (AS)",p:9200,d:88,r:185},{n:"Kimber (AS)",p:11000,d:96,r:170},
+{n:"IWI (Israel)",p:13500,d:108,r:155},{n:"FN Herstal (Belgium)",p:16500,d:125,r:140},{n:"H&K (Jerman)",p:20000,d:150,r:120},
+{n:"SIG Sauer (Swiss/Jerman) [TERHEBAT]",p:30000,d:200,r:95}
+];
+const C=[
+{n:"Kereta Basic Sedan",p:1000,s:5.5,c:"#94a3b8"},{n:"Pickup 4x4",p:3500,s:6.8,c:"#15803d"},
+{n:"SUV Perisai",p:8000,s:8.0,c:"#475569"},{n:"Kereta Sport GT",p:18000,s:9.8,c:"#ef4444"},
+{n:"Kereta Lanun / Hypercar [PALING POWER]",p:50000,s:13,c:"#facc15"}
+];
+let st={cash:1500,hp:100,op:["Norinco (China)"],cp:P[0],oc:[],ac:null,inC:false,as:true,gfx:"med"};
+try{let s=JSON.parse(localStorage.getItem("tzSave"));if(s)st={...st,...s};}catch(e){}
+
+let pr=0,li=setInterval(()=>{pr+=25;document.getElementById("fill").style.width=pr+"%";if(pr>=100){clearInterval(li);setTimeout(()=>document.getElementById("load").style.display="none",250);}},150);
+
+const cv=document.getElementById("c"),ctx=cv.getContext("2d");
+function rsz(){cv.width=innerWidth;cv.height=innerHeight;}addEventListener("resize",rsz);rsz();
+
+const M=2200,pl={x:1100,y:1100,r:15,s:3.3,run:0,jz:0,jv:0,a:0};
+const tr=[];for(let i=0;i<75;i++){let x=Math.random()*M,y=Math.random()*M;if(Math.hypot(x-1100,y-1100)>220)tr.push({x,y,r:22+Math.random()*12});}
+const hs=[
+{x:850,y:850,w:170,h:140,o:0,l:0,loot:"Colt (AS)",t:0},
+{x:1350,y:950,w:190,h:150,o:0,l:1,loot:"Beretta (Itali)",t:0},
+{x:1000,y:1400,w:180,h:140,o:0,l:0,loot:"Wang $2500",t:0}
+];
+let zm=[],bl=[],ls=0,jx=0,jy=0,nh=null;
+setInterval(()=>{if(zm.length<22){let a=Math.random()*6.28,d=450+Math.random()*350;zm.push({x:Math.max(40,Math.min(M-40,pl.x+Math.cos(a)*d)),y:Math.max(40,Math.min(M-40,pl.y+Math.sin(a)*d)),hp:60,m:60,s:1.4+Math.random()*.6});}},1800);
+
+const je=document.getElementById("joy"),kb=document.getElementById("knob");let ja=0;
+je.addEventListener("touchstart",e=>{ja=1;hj(e.touches[0]);});
+je.addEventListener("touchmove",e=>{if(ja){e.preventDefault();hj(e.touches[0]);}});
+je.addEventListener("touchend",()=>{ja=0;jx=0;jy=0;kb.style.transform="translate(0,0)";});
+function hj(t){let r=je.getBoundingClientRect(),dx=t.clientX-(r.left+r.width/2),dy=t.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy);if(d>34){dx=dx/d*34;dy=dy/d*34;}kb.style.transform=`translate(${dx}px,${dy}px)`;jx=dx/34;jy=dy/34;}
+
+function setRun(v){pl.run=v;document.getElementById("runB").classList.toggle("on",!!v);}
+function doJump(){if(pl.jz===0)pl.jv=6;}
+function togAS(){st.as=!st.as;let b=document.getElementById("asBtn");b.textContent="Auto Shoot: "+(st.as?"ON":"OFF");b.classList.toggle("on",st.as);}
+function togFS(){if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});else document.exitFullscreen().catch(()=>{});}
+function shoot(){
+let now=Date.now();if(now-ls<st.cp.r)return;ls=now;let ta=pl.a,md=420;
+zm.forEach(z=>{let d=Math.hypot(z.x-pl.x,z.y-pl.y);if(d<md){md=d;ta=Math.atan2(z.y-pl.y,z.x-pl.x);}});
+bl.push({x:pl.x,y:pl.y,vx:Math.cos(ta)*12,vy:Math.sin(ta)*12,d:st.cp.d});
+}
+function doInteract(){
+if(!nh)return;
+if(nh.l){nh.l=0;nh.o=1;}else nh.o=!nh.o;
